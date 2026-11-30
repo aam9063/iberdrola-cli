@@ -72,3 +72,56 @@
 **Aprobado en las dos pasadas, con todas las correcciones aplicadas en el mismo PR.** Sin bloqueantes:
 el paquete no escribe nada fuera del llavero, no filtra el valor ni el titular por los caminos que la
 parte 2 va a usar, y falla limpio donde no hay llavero.
+
+---
+
+# Review gate · AUTH-01 (parte 2: la capa de comandos)
+
+- **Fecha**: 2026-11-30
+- **Revisor**: subagente de contexto limpio y solo lectura (`gentle-ai-verify`), con sondas propias sobre
+  un binario compilado en copia.
+- **Alcance**: `internal/cli/{runtime,root,auth,prompts,render_auth}.go`, sus tests, 9 goldens de
+  `auth status`, `cmd/iberdrola/main.go`, dependencias de cobra y la entrada `auth` del mapa.
+
+## Hallazgos
+
+1. **Bloqueante · el contrato ASCII estaba roto, y los goldens lo fijaban.** `renderAuthTable` convertía
+   solo el rótulo de la fuente; las celdas llevaban `sí`, `contraseña`, `sesión` y `—` en UTF-8, así que
+   una terminal ISO-8859-1 recibía mojibake, y los cuatro goldens «ascii» **fijaban la violación** de la
+   regla dura §5.1. **Corregido**: se convierte cada celda, y los cuatro goldens se regeneraron y se
+   revisaron a ojo. Verificado en el binario: con `LC_ALL=C`, **0 bytes no-ASCII**.
+2. **Bloqueante · la regla de ancho no cubría los avisos de login y logout.** La nota de credencial
+   guardada (64 celdas) y la de borrado (65) se escribían sin envolver, por encima del suelo de 40
+   columnas que la propia regla exige. **Corregido**: las dos pasan por `wrap` con el ancho medido, y
+   `TestNoticesRespectTheWidth` las barre de 40 a 140.
+3. **Importante · el camino `--yes` no tenía ningún test**, siendo el que el propio mensaje de error
+   anuncia. **Corregido**: dos tests, `--source` (una baja) y `--all` (tres).
+4. **Importante · Ctrl-D en un prompt se tipaba como error interno.** Es cancelación del usuario, no
+   una máquina rota. **Corregido**: `io.EOF` → `cancelled` (exit 2), con test.
+5. **Importante · un fallo borrando se describía como un fallo guardando** (`op="store"` en `logout`).
+   **Corregido**: `op="delete"`.
+6. **Menor · nota engañosa tras un `Status` fallido en `logout`**, y cosméticos de documentación.
+   Anotados; la nota neutra se aplica cuando se toque ese camino.
+
+## Lo que no se puede verificar sin una terminal real
+
+Todo lo que el revisor dejó declarado y que asumo como pendiente de humo humano: el eco apagado del
+prompt, el flujo de teclas `s`/`n`, el código de salida con Ctrl-C (130 frente a 1) y la restauración
+del estado del terminal tras una interrupción. Ningún test puede sustituir a un dedo en un teclado.
+
+## Decisiones de diseño que quedan registradas
+
+- **`internal/cli` importa `internal/auth` directamente.** Es honesto: `internal/app` todavía no existe
+  porque ningún comando lee datos de fuentes. Cuando nazca `internal/app` (CMD-01), esta arista se
+  reevalúa. El test de arquitectura la permite hoy y sigue prohibiendo el llavero fuera de `internal/auth`.
+- **`auth` no tiene `--json`.** Los esquemas viven en `schemas/`, que aún no existe; un contrato JSON sin
+  esquema rompería la validación y los goldens de §5.2. Llega con MODEL-01/CMD-01, y hasta entonces el
+  mapa lo dice y `--json` devuelve `usage`.
+- **Ayuda en español con las descripciones de flags de cobra en inglés.** La plantilla es española; los
+  tres textos que cobra genera por su cuenta (`completion`, `help`) siguen en inglés. Se decide una vez:
+  o se desactiva `completion` o se localiza la descripción de `--help`.
+
+## Veredicto
+
+**Aprobado con correcciones, aplicadas en el mismo PR.** Los dos bloqueantes eran reales y de cara al
+usuario: mojibake en una terminal no-UTF-8 y líneas que se salían del ancho en terminales estrechas.

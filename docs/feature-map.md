@@ -1,7 +1,9 @@
 # Mapa de funcionalidades
 
-> **Estado: esqueleto.** Ningún comando existe todavía (`internal/cli` tiene primitivas de render,
-> no comandos). Este documento nace en OPS-02 con el formato que pide `AGENTS.md` §3 y una tabla de
+> **Estado: primer árbol de comandos en marcha.** `internal/cli` tiene las primitivas de render de
+> CORE-01 y, desde AUTH-01 parte 2, el árbol cobra de `auth` (login, status, logout con sus goldens);
+> los comandos de datos (`supply`, `consumption`, …) no existen todavía — la tabla de abajo los
+> espera. Este documento nace en OPS-02 con el formato que pide `AGENTS.md` §3 y una tabla de
 > dónde aterrizará cada funcionalidad según el backlog de `docs/ARRANQUE.md`. La regla es dura desde
 > ya: **todo PR que añada, mueva, renombre o quite un comando, flag, herramienta MCP o esquema
 > actualiza este mapa en el mismo PR**.
@@ -23,7 +25,39 @@
 
 ## Funcionalidades
 
-_Ninguna todavía._
+## auth — credenciales del llavero (AUTH-01)
+
+- Qué es (para el usuario): guardar, consultar y borrar las credenciales de las tres fuentes en el
+  llavero del sistema, sin mostrar nunca el valor (ni siquiera un prefijo).
+- Subfuncionalidades: `auth login --source <fuente>` (usuario + contraseña para datadis/ide, o token
+  de sesión para clientes; leído con eco oculto en una terminal, nunca por flag ni por tubería),
+  `auth status` (por fuente: existe, tipo, cuándo se guardó y si parece caducada),
+  `auth logout [--source <fuente>|--all] [--yes]` (borrado local con confirmación; sin terminal
+  exige `--yes`).
+- Cómo se llega: `iberdrola auth login --source datadis` · `iberdrola auth status` ·
+  `iberdrola auth status --source ide` · `iberdrola auth logout --source datadis` ·
+  `iberdrola auth logout --all`. Flag global `--no-color`.
+- Herramienta MCP equivalente: **ninguna** (S4 de `docs/ARRANQUE.md` §6.6: no hay herramienta de
+  login; P-06: las credenciales nunca pasan por el protocolo MCP).
+- Vista de la TUI y tecla: **ninguna** (T-S8: la TUI nunca pide ni muestra contraseñas; ante
+  `auth_required` remite a ejecutar `iberdrola auth login` en la terminal).
+- Código: `internal/cli/root.go` (árbol cobra y plantillas de ayuda), `internal/cli/auth.go`
+  (login/status/logout y la traducción de errores a español), `internal/cli/prompts.go` (prompter
+  con `golang.org/x/term`), `internal/cli/render_auth.go` (tablas y tarjetas) y `internal/auth`
+  (llavero y redacción, reviewado en AUTH-01 parte 1); enganche en `cmd/iberdrola/main.go`.
+- Fuente y endpoints: **ninguna**: todo es local frente al llavero del sistema (servicio
+  `iberdrola-cli`, una entrada por fuente; ADR 0004).
+- Esquema: no hay esquema todavía: la salida legible tiene goldens en `testdata/render/`
+  (`auth-status-*`, 100 y 60 columnas, UTF-8/ASCII, con y sin color). `--json` no se ofrece en
+  `auth`: el contrato JSON de datos llega con los esquemas embebidos de MODEL-01/CMD-01.
+- Trampas conocidas: sin llavero (p. ej. Linux sin Secret Service) toda operación da
+  `auth_required` (exit 3); la contraseña no se acepta por flag ni por tubería (`usage`, exit 2);
+  `auth logout` sin terminal exige `--yes` (`confirmation_required`, exit 2) y `s/N` dentro de una;
+  `--all` borra las tres entradas a la vez (es la credencial local completa, y lo dice el prompt);
+  clientes se guarda como credencial de tipo sesión sin caducidad conocida («caducada: no» significa
+  solo que el llavero no registra fin; la fuente la rechazará si expiró); una credencial corrupta en
+  el llavero es `internal` (exit 1) y se arregla con `auth login`; el borrado continúa aunque el
+  blob esté corrupto (el estado final pedido es no tener credencial).
 
 ## Dónde aterrizará cada una
 

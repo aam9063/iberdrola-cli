@@ -30,7 +30,7 @@ cumplir dentro de sus cuentas; ninguna tarea de esta ola toca las fuentes, así 
 | CORE-02 | S1, S2 | worker + coordinador | hecho | `internal/config`, `docs/adr/0003-config-xdg.md` (rama `ib/core-02-config`) |
 | ARCH-01 | S1, S3 | worker + coordinador | hecho | `internal/arch`, `testdata/arch/` (rama `ib/arch-01-restrictions`) |
 | OPS-02 | S1, S8 | worker + coordinador | hecho | `docs/feature-map.md`, job `security` semanal (rama `ib/ops-02-map`) |
-| AUTH-01 | S1, S2 | worker + review + verificador | parte 1 hecha; parte 2 pendiente | `internal/auth`, `docs/adr/0004-llavero.md` |
+| AUTH-01 | S1, S2 | worker + review + verificador | **hecho** (dos partes) | `internal/auth`, `docs/adr/0004-llavero.md`, `internal/cli/{root,auth,runtime,prompts,render_auth}.go` |
 
 ## Detalle de OPS-01
 
@@ -169,3 +169,15 @@ blob de otra fuente se servía como válido, y el titular vacío se aceptaba. Lo
 
 **Parte 2 pendiente:** el árbol de comandos `auth login/status/logout` con cobra, que es lo que consume
 esta API.
+
+### Resultado de AUTH-01 parte 2 (2026-11-30)
+
+Cierra la Ola 1: cobra, `iberdrola auth login|status|logout` sobre `internal/auth`, goldens del estado a
+100, 60 y 50 columnas, y la entrada `auth` en el mapa. Tres reglas que la capa de comandos impone y que
+verifiqué en el binario real: **la contraseña no acepta flag** (`--password` no existe), **no se lee de
+una tubería** (`echo x | iberdrola auth login` → `usage`, exit 2), y **`logout` sin TTY exige `--yes`**
+(`confirmation_required`, exit 2).
+
+Review en `odd/reviews/AUTH-01.md` (sección de la parte 2): **dos bloqueantes** —el contrato ASCII roto,
+con los goldens «ascii» fijando la violación, y las notas de login/logout sin envolver, que se salían del
+ancho entre 40 y 63 columnas— corregidos y verificados (`LC_ALL=C` → 0 bytes no-ASCII en el binario).

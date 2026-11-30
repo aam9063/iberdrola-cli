@@ -1,0 +1,23 @@
+Credenciales · llavero del sistema
+
+Datadis
+  credencial: sí
+  tipo: contraseña
+  guardada: 28 nov, 17:40
+  caducada: no
+
+i-DE
+  credencial: sí
+  tipo: sesión
+  guardada: 20 nov, 09:15
+  caducada: no
+
+Iberdrola Clientes
+  credencial: sí
+  tipo: sesión
+  guardada: 10 nov, 13:22
+  caducada: sí
+El valor de cada credencial nunca se muestra (ni
+un prefijo).
+Proyecto independiente, no afiliado a Iberdrola,
+i-DE ni Datadis
