@@ -1,0 +1,26 @@
+{
+  "id": "TAR-14",
+  "description": "Miercoles laborable en Ceuta/Melilla con consumo en horas de frontera y una hora de valle: caza el error de aplicar la tabla peninsula alli (10:00, 14:00, 18:00 y 22:00 cambian de periodo con respecto a peninsula).",
+  "date": "2026-11-18",
+  "weekday": "wednesday",
+  "territory": "ceuta-melilla",
+  "timezone": "Europe/Madrid",
+  "hours_in_day": 24,
+  "hours": {
+    "05:00": "1.000",
+    "08:00": "1.000",
+    "10:00": "2.000",
+    "11:00": "3.000",
+    "14:00": "1.000",
+    "15:00": "2.000",
+    "18:00": "1.000",
+    "19:00": "2.000",
+    "22:00": "1.000",
+    "23:00": "2.000"
+  },
+  "expected": {
+    "hours": {"punta": 4, "llano": 5, "valle": 1},
+    "kwh": {"punta": "7.000", "llano": "8.000", "valle": "1.000", "total": "16.000"}
+  },
+  "note": "punta: 11:00 (3.000), 14:00 (1.000), 19:00 (2.000) y 22:00 (1.000), tramos 11-15 y 19-23. llano: 08:00 (1.000), 10:00 (2.000), 15:00 (2.000), 18:00 (1.000) y 23:00 (2.000), tramos 8-11, 15-19 y 23-24. valle: 05:00 (1.000). Con la tabla peninsula este mismo consumo daria punta 8.000, llano 7.000 y valle 1.000: el caso lo rechaza."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "TAR-12",
+  "description": "7 de diciembre de 2026, lunes: fecha a la que traslada el calendario el festivo del 6 de diciembre, que cayo en domingo. Por D-12 el trasladado es 'sustituible' y NO es valle; es laborable.",
+  "date": "2026-12-07",
+  "weekday": "monday",
+  "territory": "peninsula",
+  "timezone": "Europe/Madrid",
+  "hours_in_day": 24,
+  "kwh_every_hour": "1.000",
+  "expected": {
+    "hours": {"punta": 8, "llano": 8, "valle": 8},
+    "kwh": {"punta": "8.000", "llano": "8.000", "valle": "8.000", "total": "24.000"}
+  },
+  "note": "D-12 (docs/tarifas.md 6): los trasladados tampoco son valle. El 6 de diciembre en si es domingo y valle por ese hecho, no por festivo. El 8 de diciembre vecino si es festivo de fecha fija y es valle (los festivos vecinos no contagian)."
+}

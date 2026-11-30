@@ -1,0 +1,15 @@
+{
+  "id": "TAR-13",
+  "description": "Miercoles laborable en Ceuta/Melilla, consumo plano de 1 kWh en cada una de las 24 horas: con la tabla propia (punta 11-15 y 19-23, llano 8-11, 15-19 y 23-24, valle 0-8) salen 8/8/8 igual que en peninsula, porque ambas tablas reparten 24 horas en 8/8/8.",
+  "date": "2026-11-18",
+  "weekday": "wednesday",
+  "territory": "ceuta-melilla",
+  "timezone": "Europe/Madrid",
+  "hours_in_day": 24,
+  "kwh_every_hour": "1.000",
+  "expected": {
+    "hours": {"punta": 8, "llano": 8, "valle": 8},
+    "kwh": {"punta": "8.000", "llano": "8.000", "valle": "8.000", "total": "24.000"}
+  },
+  "note": "D-13 (docs/tarifas.md 6): Ceuta/Melilla usa su propia tabla. Este caso plano no distingue tablas (las dos dan 8/8/8); lo distingue TAR-14, con horas de frontera de la tabla ceuti."
+}

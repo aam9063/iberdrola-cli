@@ -18,8 +18,17 @@
     "23:00": "1.000"
   },
   "expected": {
-    "hours": {"punta": 2, "llano": 7, "valle": 0},
-    "kwh": {"punta": "5.000", "llano": "9.000", "valle": "0.000", "total": "14.000"}
+    "hours": {
+      "punta": 3,
+      "llano": 6,
+      "valle": 0
+    },
+    "kwh": {
+      "punta": "6.000",
+      "llano": "8.000",
+      "valle": "0.000",
+      "total": "14.000"
+    }
   },
-  "note": "punta: 10:00 (2.000) y 18:00 (3.000). llano: 08:00, 09:00, 14:00, 17:00, 21:00, 22:00 y 23:00 (1+1+2+1+1+2+1). Las horas sin dato no suman nada y no son cero (P-04)."
+  "note": "punta: 10:00 (2.000), 18:00 (3.000) y 21:00 (1.000) — la banda de punta es 18:00-22:00, así que 21:00 es punta. llano: 08:00, 09:00, 14:00, 17:00, 22:00 y 23:00 (1+1+2+1+2+1). Las horas sin dato no suman nada y no son cero (P-04). FE DE ERRATAS 2026-11-30: la expectativa original (punta 5.000 / llano 9.000) contaba 21:00 como llano; el art. 7.3 es inequívoco y la implementación lo calculaba bien. Se corrigió el caso, no el código, y las horas de consumo siguen intactas."
 }
