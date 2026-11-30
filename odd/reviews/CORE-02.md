@@ -72,3 +72,21 @@ Ejecutada por el revisor y repetida por el coordinador:
 **Aprobado con correcciones, y las tres están aplicadas en este PR.** Sin bloqueantes y sin
 importantes: el reparto de rutas es correcto en producción, la escritura es atómica y no deja restos,
 el contrato de errores está bien clasificado y el paquete no toca credenciales ni escribe stdout.
+
+## Defecto que encontró el CI, no el revisor
+
+La revisión dio por correcto el reparto de rutas «en ejecución y no solo en test». El CI de macOS lo
+desmintió en la primera pasada: `joinFor` usaba `filepath.Join` para el caso `windows`, así que en un
+anfitrión Unix la ruta Windows salía con separadores mezclados
+(`C:\Users\u\AppData\Roaming/iberdrola-cli/config.toml`), y `isBaseDir` preguntaba a `filepath.IsAbs`,
+que juzga con las reglas del anfitrión. La ejecución local en Windows no lo vio porque anfitrión y
+objetivo coincidían: los dos acertaban por accidente.
+
+Corregido en el mismo PR (segundo commit): `joinFor` une con la regla del sistema **objetivo** y
+`isWindowsAbsolute` juzga la ruta Windows sin consultar al anfitrión. Añadidos dos tests que fallan en
+cualquier máquina —`TestJoinForFollowsTheTargetSystem` y `TestIsWindowsAbsoluteNeverAsksTheHost`— para
+que este defecto no dependa de que el CI corra en tres sistemas.
+
+Lección para el procedimiento: un test parametrizado por sistema operativo solo vale si sus
+aserciones son independientes del anfitrión; si el código pregunta al anfitrión, el test hereda el
+error y da verde.

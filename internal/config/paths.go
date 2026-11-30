@@ -6,6 +6,7 @@ import (
 	"path"
 	"path/filepath"
 	"runtime"
+	"strings"
 )
 
 // EnvLookup returns the value of an environment variable, or the empty string
@@ -121,26 +122,46 @@ func fallbackBase(goos string, spec *baseSpec, lookup EnvLookup) (string, error)
 // isBaseDir reports whether dir is a usable, absolute base directory for
 // goos. A relative XDG value must be ignored per the XDG base directory
 // specification, and each goos carries its own absolute-path rules, so the
-// check follows the goos, not the host: Unix paths are rooted at "/" and
-// Windows paths at a volume, as filepath.IsAbs judges.
+// check follows the goos, not the host.
 func isBaseDir(goos, dir string) bool {
 	if dir == "" {
 		return false
 	}
 	if goos == "windows" {
-		return filepath.IsAbs(dir)
+		return isWindowsAbsolute(dir)
 	}
 	return path.IsAbs(dir)
+}
+
+// isWindowsAbsolute judges a Windows absolute path without asking the host.
+// filepath.IsAbs answers for the machine running the code, which is exactly
+// what must not happen when resolving paths for another system: on macOS it
+// says `C:\Users\u` is relative, and the base directory is thrown away.
+func isWindowsAbsolute(dir string) bool {
+	if len(dir) >= 3 && isASCIILetter(dir[0]) && dir[1] == ':' && (dir[2] == '\\' || dir[2] == '/') {
+		return true
+	}
+	return strings.HasPrefix(dir, `\\`) // UNC share
+}
+
+func isASCIILetter(b byte) bool {
+	return (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z')
 }
 
 // joinFor joins path elements with the separator of goos, so a resolution
 // "as if on linux" never mixes in the host separator (this matters on a
 // Windows machine, where filepath.Join would rewrite "/" to "\").
+// joinFor joins path elements with the separator of the TARGET goos, never
+// the host's. Resolving the Windows layout on macOS must still produce
+// `C:\Users\u\AppData\Roaming\iberdrola-cli\config.toml`; using
+// filepath.Join here leaked the host and mixed separators (caught by CI, not
+// by the local Windows run — the two agreed by accident).
 func joinFor(goos string, elems ...string) string {
-	if goos == "windows" {
-		return filepath.Join(elems...)
+	joined := path.Join(elems...)
+	if goos != "windows" {
+		return joined
 	}
-	return path.Join(elems...)
+	return strings.ReplaceAll(joined, "/", `\`)
 }
 
 // EnsureDirs creates every directory behind the paths (config, state, data
