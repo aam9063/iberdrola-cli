@@ -1,6 +1,6 @@
 module github.com/aam9063/iberdrola-cli
 
-go 1.26.0
+go 1.26.3
 
 require (
 	github.com/charmbracelet/x/ansi v0.12.0

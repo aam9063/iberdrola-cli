@@ -65,6 +65,12 @@ fi
 if command -v govulncheck >/dev/null 2>&1; then
   step "govulncheck ./..."
   govulncheck ./... || fail "govulncheck"
+  # Reachability depends on the target system, not on the host: a finding can
+  # be reachable only in a Linux build (the keyring talks D-Bus there, which
+  # ends in net.Dial) and stay invisible on Windows. CI runs on three systems;
+  # this second pass makes the local loop see what the Linux job would.
+  step "govulncheck (linux reachability)"
+  GOOS=linux GOARCH=amd64 govulncheck ./... || fail "govulncheck (linux)"
 else
   skip_or_fail govulncheck
 fi
