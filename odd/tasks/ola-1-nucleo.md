@@ -27,7 +27,7 @@ cumplir dentro de sus cuentas; ninguna tarea de esta ola toca las fuentes, así 
 |---|---|---|---|---|
 | OPS-01 | S1, S3, S7, S8, S9 | inline + worker | hecho | `b485565` (rama `ib/ops-01-skeleton`) |
 | CORE-01 | S1, S2 | worker + coordinador | hecho | `internal/output`, `internal/cli`, `testdata/render/` (rama `ib/core-01-output`) |
-| CORE-02 | S1, S2 | — | pendiente tras OPS-01 | — |
+| CORE-02 | S1, S2 | worker + coordinador | hecho | `internal/config`, `docs/adr/0003-config-xdg.md` (rama `ib/core-02-config`) |
 | ARCH-01 | S1, S3 | — | pendiente tras OPS-01 | — |
 | OPS-02 | S1, S8 | — | pendiente | — |
 | AUTH-01 | S1, S2 | — | pendiente (riesgo alto: verificador independiente) | — |
@@ -100,3 +100,24 @@ coste (detección de terminal) ya está pagado. lipgloss sigue reservado para la
 **Deuda con dueño:** el ancho real de la terminal se medirá en la primera tarea de comando (hoy el
 ancho es un parámetro); el test de «sin TTY no dibuja» llega con TUI-01; el test de cada cambio de hora
 es de MODEL-01/TAR-01.
+
+### Resultado de CORE-02 (2026-11-30)
+
+`internal/config` resuelve dónde vive cada cosa (XDG con alternativas por sistema: `%AppData%` en
+Windows, `$HOME/.config` en Unix) y es el único que escribe configuración, con fichero temporal en el
+mismo directorio, `fsync`, `0600` y `rename`. `Load` es estricto (`DisallowUnknownFields`), parte de
+los valores por defecto (D-03: `datadis`) y clasifica como `usage` (exit 2) todo lo que es entrada del
+usuario —TOML malformado, clave desconocida, valor inválido, permisos anchos— y como `internal`
+(exit 1) los fallos reales de lectura.
+
+Review en `odd/reviews/CORE-02.md`: **aprobado con correcciones, aplicadas**. Las tres menores eran de
+contrato: ruta duplicada en los mensajes de uso, la rama `internal` sin test y `Save` escribiendo
+configuraciones que `Load` rechazaría.
+
+**Decisión que ARCH-01 debe congelar:** `internal/config → internal/output` es correcta. `output` no es
+el render: es el contrato de errores de §6.3, y su `Error` es el tipo que todos los consumidores
+comparten.
+
+**Deuda con dueño:** `fsync` del directorio tras el `rename` (durabilidad ante corte de energía) cuando
+algo escriba de verdad; sinks y umbrales NO están modelados porque nadie los consume hasta WATCH-01, y
+así está escrito en el ADR 0003.
