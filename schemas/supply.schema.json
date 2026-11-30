@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aam9063.github.io/iberdrola-cli/schemas/supply.schema.json",
+  "title": "iberdrola supply payload (docs/ARRANQUE.md 4.1, 6.1)",
+  "description": "One supply point exactly as the CLI normalised it. The address and the contract holder are not part of this payload (4.1): they never leave the source. The full CUPS is present only when the caller asked for it; the masked CUPS is always present.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "meta",
+    "warnings",
+    "supply"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Version of the published output contract; owned by the output envelope. A bump is its own PR (P-11)."
+    },
+    "meta": {
+      "$ref": "#/$defs/meta"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Non-fatal notices of the run, in the order raised."
+    },
+    "supply": {
+      "$ref": "#/$defs/supply"
+    }
+  },
+  "$defs": {
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+      "description": "Exact decimal as a JSON string with three decimals (P-09): never invented, never rounded by the payload itself."
+    },
+    "date_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 instant with the offset of the source (Europe/Madrid; DST days keep the per-instant offset)."
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "fetched_at",
+        "data_through",
+        "stale",
+        "not_affiliated"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "datadis",
+            "ide",
+            "clientes"
+          ],
+          "description": "Source the payload was read from this run."
+        },
+        "fetched_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "data_through": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Last instant the source confirmed data complete for; null when the source did not say (never invented, P-08)."
+        },
+        "stale": {
+          "type": "boolean",
+          "description": "True when data_through may no longer reflect reality."
+        },
+        "not_affiliated": {
+          "const": true,
+          "description": "Always true: the project is independent, not affiliated with Iberdrola, i-DE or Datadis (ARRANQUE 2.6)."
+        }
+      }
+    },
+    "supply": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alias",
+        "cups_masked",
+        "distributor",
+        "tariff",
+        "contracted_power_kw",
+        "sources"
+      ],
+      "properties": {
+        "alias": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Local name the user gave the supply (e.g. casa)."
+        },
+        "cups_masked": {
+          "type": "string",
+          "pattern": "^ES[0-9A-Z]{4}…[0-9A-Z]{4}$",
+          "description": "Masked CUPS exactly as the user sees it: ES + 4 characters + the ellipsis + 4 characters (e.g. ES0021…AB1F). The pattern is the contract: a full 20-26 character CUPS cannot pass as masked, so a producer bug cannot leak it through this field."
+        },
+        "cups": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Full CUPS, present only in responses the caller produced with an explicit --show-cups request. Never populated by default."
+        },
+        "distributor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name and code of the distributor as the source reported it."
+        },
+        "tariff": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Contracted tariff code (2.0TD, 3.0TD...); null when the source did not say. It is never inferred."
+        },
+        "contracted_power_kw": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/period_power"
+          },
+          "description": "Contracted power per tariff period, as reported. Empty when the source did not say."
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "datadis",
+              "ide",
+              "clientes"
+            ]
+          },
+          "description": "Sources where this supply has been seen."
+        }
+      }
+    },
+    "period_power": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "period",
+        "kw"
+      ],
+      "properties": {
+        "period": {
+          "type": "string",
+          "pattern": "^P[1-9][0-9]*$",
+          "description": "Tariff period (P1, P2...)."
+        },
+        "kw": {
+          "$ref": "#/$defs/decimal"
+        }
+      }
+    }
+  }
+}

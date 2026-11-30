@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aam9063.github.io/iberdrola-cli/schemas/consumption.schema.json",
+  "title": "iberdrola consumption payload (docs/ARRANQUE.md 4.2, 6.1)",
+  "description": "A consumption series aggregated at one granularity. A missing hour is kwh null with status missing — never zero (P-04); the schema couples kwh to status so the two cannot be confused.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "meta",
+    "warnings",
+    "supply",
+    "by",
+    "points",
+    "totals"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Version of the published output contract; owned by the output envelope. A bump is its own PR (P-11)."
+    },
+    "meta": {
+      "$ref": "#/$defs/meta"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Non-fatal notices of the run, in the order raised (e.g. an incomplete last day, P-08)."
+    },
+    "supply": {
+      "$ref": "#/$defs/supply_ref"
+    },
+    "by": {
+      "type": "string",
+      "enum": [
+        "hour",
+        "day",
+        "month"
+      ],
+      "description": "Granularity of the series."
+    },
+    "points": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "description": "The series in chronological order. DST change days are series of 23 or 25 hour points: every hour exists, including the repeated hour."
+    },
+    "totals": {
+      "$ref": "#/$defs/totals"
+    }
+  },
+  "$defs": {
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+      "description": "Exact decimal as a JSON string with three decimals (P-09)."
+    },
+    "date_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 instant with the offset of the source (Europe/Madrid; DST days keep the per-instant offset)."
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "fetched_at",
+        "data_through",
+        "stale",
+        "not_affiliated"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "datadis",
+            "ide",
+            "clientes"
+          ],
+          "description": "Source the payload was read from this run."
+        },
+        "fetched_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "data_through": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Last instant the source confirmed data complete for; null when the source did not say (never invented, P-08)."
+        },
+        "stale": {
+          "type": "boolean",
+          "description": "True when data_through may no longer reflect reality."
+        },
+        "not_affiliated": {
+          "const": true,
+          "description": "Always true: the project is independent, not affiliated with Iberdrola, i-DE or Datadis (ARRANQUE 2.6)."
+        }
+      }
+    },
+    "supply_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alias",
+        "cups_masked"
+      ],
+      "properties": {
+        "alias": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Local name the user gave the supply."
+        },
+        "cups_masked": {
+          "type": "string",
+          "pattern": "^ES[0-9A-Z]{4}…[0-9A-Z]{4}$",
+          "description": "Masked CUPS exactly as the user sees it: ES + 4 characters + the ellipsis + 4 characters (e.g. ES0021…AB1F). The pattern is the contract: a full 20-26 character CUPS cannot pass as masked, so a producer bug cannot leak it through this field."
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "kwh",
+        "status"
+      ],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/date_time",
+          "description": "Half-open interval [start, end) in the source zone."
+        },
+        "end": {
+          "$ref": "#/$defs/date_time"
+        },
+        "kwh": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+          "description": "Consumption of the interval, or null exactly when status is missing."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "real",
+            "estimated",
+            "missing"
+          ],
+          "description": "How the value was obtained (P-04): real (measured), estimated (source estimate), missing (no data for the hour: never zero)."
+        },
+        "exported_kwh": {
+          "$ref": "#/$defs/decimal",
+          "description": "Self-consumption energy of the interval, present only when the supply reports it."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "missing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kwh": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "real",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kwh": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kwh"
+      ],
+      "properties": {
+        "kwh": {
+          "$ref": "#/$defs/decimal",
+          "description": "Sum over the real and estimated points; a missing hour never contributes a zero."
+        },
+        "exported_kwh": {
+          "$ref": "#/$defs/decimal",
+          "description": "Sum of exported_kwh, present only when the series carries self-consumption."
+        }
+      }
+    }
+  }
+}

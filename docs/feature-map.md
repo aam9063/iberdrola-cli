@@ -89,3 +89,17 @@ estrena, de §14. Cuando ambos discrepen, manda §14 y se corrige esta tabla en 
   completa con el formato de §3, o añade la entrada y borra la fila.
 - Si no encontraste rápido una funcionalidad con este mapa, el mapa tiene un defecto: corrígelo en el
   mismo PR en que te diste cuenta.
+
+## Esquemas publicados
+
+Viven en `schemas/` y se embeben en el binario para servirlos con `iberdrola schema <comando>`
+(AGENT-01). Los valida el test de `internal/model` contra los goldens de `testdata/model/`, así que un
+tipo que emita algo fuera de contrato rompe el build, no la confianza.
+
+| Esquema | Qué describe | Golden | Notas |
+|---|---|---|---|
+| `supply.schema.json` | Un suministro (§4.1) | `testdata/model/supply.golden.json` | `cups` ausente por defecto; la dirección y el titular no están en el modelo |
+| `consumption.schema.json` | Serie de consumo y totales (§4.2) | `testdata/model/consumption.golden.json` | El esquema **obliga** a que `missing` lleve `kwh: null`: un cero disfrazado de dato ausente no valida |
+| `max-power.schema.json` | Potencias máximas por mes y periodo (§4.3) | `testdata/model/max-power.golden.json` | `contracted_kw` nulo obliga a `ratio` nulo: la comparación no se inventa |
+
+Cambiar un esquema es un PR propio (P-11) y sube `schema_version`, que es una constante en los tres.
