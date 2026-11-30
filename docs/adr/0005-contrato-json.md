@@ -157,3 +157,16 @@ que las suman. El golden de máxima incluye una entrada con `contracted_kw` `nul
   `data_through`. Una fixture que muestra un dato posterior al run que lo reportó enseña mal a todos los
   productores futuros.
 - **«Una entrada por mes y periodo»**, no por periodo: §4.3 manda reparto mensual y el tipo lo permite.
+
+## Añadido de D-13 (2026-11-30): `territory`, sin subir `schema_version`
+
+El propietario decidió soportar Ceuta y Melilla, cuyos periodos son distintos (Circular 3/2020, art. 7.3).
+El suministro gana `territory`, obligatorio, con dos valores: `peninsula-balears-canarias` y
+`ceuta-melilla`. No se infiere del `distributor` porque la distribuidora no siempre dice la ciudad
+autónoma, y un reparto con la tabla equivocada es un número plausible y falso.
+
+**No sube `schema_version`, y la razón está escrita para que no se repita como excusa:** el contrato
+nunca se ha publicado —no hay release, no hay consumidor externo, y `v0.1.0` no ha salido— así que la
+versión 1 todavía no está congelada frente a terceros. La primera congelación real es la release, y a
+partir de ahí un cambio de forma sube la versión y va en su propio PR (P-11). Añadir el campo *ya* es
+más barato que añadirlo después con una versión a cuestas.

@@ -91,7 +91,8 @@
         "distributor",
         "tariff",
         "contracted_power_kw",
-        "sources"
+        "sources",
+        "territory"
       ],
       "properties": {
         "alias": {
@@ -141,6 +142,14 @@
             ]
           },
           "description": "Sources where this supply has been seen."
+        },
+        "territory": {
+          "type": "string",
+          "enum": [
+            "peninsula-balears-canarias",
+            "ceuta-melilla"
+          ],
+          "description": "Where the supply sits; it selects the punta/llano/valle table (Circular 3/2020 art. 7.3, D-13). Two tables exist, so two values."
         }
       }
     },

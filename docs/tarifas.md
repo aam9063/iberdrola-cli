@@ -123,18 +123,18 @@ El de `TAR-10` es el que caza los errores de borde: 10:00 es punta (empieza el t
 
 ## 6. Decisiones abiertas
 
-- **D-12. Viernes Santo y demás festivos nacionales de fecha móvil.** El artículo 7.3 manda ser valle a
-  "los días festivos de ámbito nacional, definidos como tales en el calendario oficial del año
-  correspondiente, **con exclusión**… de los que no tienen fecha fija". El Viernes Santo es fiesta
-  nacional no sustituible en el calendario de 2026, pero su fecha se mueve cada año. Dos lecturas:
-  (a) literal, la exclusión lo saca del valle y el Viernes Santo es laborable a efectos tarifarios;
-  (b) contextual, la exclusión apunta a los festivos trasladables y el Viernes Santo sí es valle. Ni el
-  BOE ni la CNMC lo aclaran en el texto consultado. **No se implementa hasta que el propietario elija**;
-  los casos de referencia no incluyen el 3 de abril de 2026 para no fijar una decisión sin firmar.
-- **D-13. Ceuta y Melilla en la v1.** Los horarios son distintos y el modelo de suministro (§4.1 del
-  arranque) no tiene campo de territorio: solo `distributor`. O se añade un campo (cambio de esquema,
-  PR aparte) o la v1 declara que solo cubre Península, Illes Balears y Canarias y avisa cuando la
-  distribuidora sea de Ceuta o Melilla. Pendiente de decisión.
+- **D-12 · CERRADA el 2026-11-30: lectura literal.** El Viernes Santo y cualquier festivo nacional de
+  fecha móvil **no son valle**: la exclusión del artículo 7.3 («los que no tienen fecha fija») se aplica
+  tal cual, y esos días son laborables a efectos tarifarios, con reparto normal de punta, llano y valle.
+  Consecuencia práctica: solo cuentan los festivos nacionales de **fecha fija** —1 de enero, 6 de enero,
+  1 de mayo, 15 de agosto, 12 de octubre, 1 de noviembre, 6 y 8 de diciembre y 25 de diciembre—, más el
+  6 de enero que el artículo nombra expresamente. Los trasladados (como el 7 de diciembre de 2026, que
+  sustituye al 6, domingo) tampoco son valle: son «sustituibles» y la exclusión los alcanza igual.
+- **D-13 · CERRADA el 2026-11-30: se soportan Ceuta y Melilla.** El suministro gana un campo
+  `territory` obligatorio con dos valores, `peninsula-balears-canarias` y `ceuta-melilla`, porque la
+  Circular 3/2020 solo define dos tablas. Un reparto con la tabla equivocada es un número plausible y
+  falso, así que el territorio no se infiere: se exige. El campo vive en `internal/model` y su esquema,
+  y `internal/tariff` lo consume para elegir la tabla.
 
 ## 7. Procedencia y verificación
 
