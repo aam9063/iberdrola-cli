@@ -26,10 +26,10 @@ orden de los commits de la ola; el detalle técnico de cada decisión vive en `d
 |---|---|---|---|---|
 | H-01 | S4, S5 | inline | hecho | `de8bc5e` — `docs/adr/0001-workflow.md`, este documento |
 | H-02 | S1, S2, S3, S6 | inline | hecho | `fb8049b` — `docs/ARRANQUE.md`, `LICENSE`, `README.md`, `.gitattributes`; protección activa en `main` y `dev` |
-| H-03 | S4 | inline + explorador de solo lectura | **decisión propuesta, falta la firma**: Datadis go condicionado, i-DE go condicionado, Iberdrola Clientes no-go | `docs/legal.md` |
-| H-04 | S4 | humano | bloqueado por la firma de H-03; solo Datadis e i-DE (Clientes fuera de la v1) | — |
+| H-03 | S4 | inline + explorador de solo lectura | **hecho y firmado**: Datadis go condicionado, i-DE go condicionado, Iberdrola Clientes no-go | `docs/legal.md` |
+| H-04 | S4 | humano | abierto por la firma; solo Datadis e i-DE (Clientes fuera de la v1) | — |
 | H-05 | S4 | humano | sin bloqueo legal: el banner no depende de la puerta | — |
-| SPIKE-01, SPIKE-02 | S4 | humano | bloqueado por la firma y por H-04 | — |
+| SPIKE-01, SPIKE-02 | S4 | humano | bloqueado por las condiciones 2 de Datadis y 7 de i-DE, que exigen entrar en las cuentas | — |
 | SPIKE-03 | S4 | humano | **reservado**: no se ejecuta salvo que se reabra Iberdrola Clientes (D-11) | — |
 | SPIKE-04 | S4 | humano | sin bloqueo legal: periodos 2.0TD y festivos | — |
 
@@ -55,3 +55,6 @@ orden de los commits de la ola; el detalle técnico de cada decisión vive en `d
   contador, ICP) y las facturas hibernan. Sigue faltando la firma de cada fila y dos comprobaciones
   dentro de las cuentas del propietario. Al consolidar el arranque se reaplican los seis puntos de
   coherencia del ADR 0001 (`main` por defecto, sin `CLAUDE.md`), que su versión no traía.
+- **L6.** El propietario firma las tres filas el 2026-11-30: Datadis go condicionado, i-DE go
+  condicionado, Iberdrola Clientes no-go. H-03 queda cerrada. Quedan pendientes las condiciones 2
+  (Datadis) y 7 (i-DE), que solo se cumplen dentro de sus cuentas y bloquean sus spikes.
