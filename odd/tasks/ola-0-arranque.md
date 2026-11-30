@@ -28,7 +28,7 @@ orden de los commits de la ola; el detalle técnico de cada decisión vive en `d
 | H-02 | S1, S2, S3, S6 | inline | hecho | `fb8049b` — `docs/ARRANQUE.md`, `LICENSE`, `README.md`, `.gitattributes`; protección activa en `main` y `dev` |
 | H-03 | S4 | inline + explorador de solo lectura | **hecho y firmado**: Datadis go condicionado, i-DE go condicionado, Iberdrola Clientes no-go | `docs/legal.md` |
 | H-04 | S4 | humano (titular voluntario) | **bloqueado**: falta el consentimiento en `docs/legal.md` §8 (ADR 0002); el propietario no tiene suministro | — |
-| H-05 | S4 | humano | sin bloqueo legal: el banner no depende de la puerta | — |
+| H-05 | S4 | humano | **diferido a la Ola 7** (TUI-02): decidido el 2026-11-30, el banner se diseña donde se integra y se ve en la grabación | — |
 | SPIKE-01, SPIKE-02 | S4 | humano | bloqueado por las condiciones 2 de Datadis y 7 de i-DE, que exigen entrar en las cuentas | — |
 | SPIKE-03 | S4 | humano | **reservado**: no se ejecuta salvo que se reabra Iberdrola Clientes (D-11) | — |
 | SPIKE-04 | S4 | inline | **borrador entregado, pendiente de tu revisión**; dos decisiones abiertas (D-12, D-13) | `docs/tarifas.md`, `testdata/tariff/` |

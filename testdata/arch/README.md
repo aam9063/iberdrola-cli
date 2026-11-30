@@ -19,6 +19,7 @@ Un directorio por regla. Dentro, un árbol que imita la forma del repositorio
 |---|---|---|
 | `http-outside-source` | `http-only-source` | `internal/app` importa `net/http`; `internal/source/ide` con la misma importación queda limpio en el mismo escaneo |
 | `presentation-app-door` | `presentation-app-door` | `internal/cli` importa `internal/source`; el Paso por `internal/app` queda limpio |
+| `log-outside-output` | (Regla nueva) | `internal/cli` importando `log` y `log/slog`; `internal/output` usándolo: limpio |
 | `tui-not-cli` | `tui-not-cli` | `internal/tui` importa `internal/cli` |
 | `pure-model-tariff` | `pure-model-tariff` | `internal/tariff` importa `os` y llama `time.Now`; un reloj tras alias (`tw "time"`) también cae; el modelo que recibe horas se queda limpio |
 | `keyring-only-auth` | `keyring-only-auth` | `internal/cli` importa `github.com/zalando/go-keyring`; `internal/auth` con la misma importación queda limpio |
@@ -88,7 +89,8 @@ inventados y neutros (consumo sintético tipo «1.234 kWh»), porque
   posterior de `w` necesita análisis de flujo; una función local que reciba el
   stream por parámetro y escriba en él tampoco es visible: las cubre el review
   gate, no este test).
-- `log` de la biblioteca estándar escribe en stderr por defecto: ninguna regla
-  de §5.1 lo nombra y, por tanto, ninguna lo rechaza hoy.
+- ~~`log` de la biblioteca estándar~~: desde el 2026-11-30 **sí hay regla**
+  (`diagnostics-only-output`): prohibido fuera de `internal/output`. Dejó de ser
+  un punto ciego por decisión del propietario.
 - Depuradores de dependencia de terceros que escriban en os.Stdout por su
   cuenta: fuera del alcance de un scan sintáctico del repositorio.
