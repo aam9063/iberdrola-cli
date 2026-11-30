@@ -29,7 +29,7 @@ cumplir dentro de sus cuentas; ninguna tarea de esta ola toca las fuentes, así 
 | CORE-01 | S1, S2 | worker + coordinador | hecho | `internal/output`, `internal/cli`, `testdata/render/` (rama `ib/core-01-output`) |
 | CORE-02 | S1, S2 | worker + coordinador | hecho | `internal/config`, `docs/adr/0003-config-xdg.md` (rama `ib/core-02-config`) |
 | ARCH-01 | S1, S3 | worker + coordinador | hecho | `internal/arch`, `testdata/arch/` (rama `ib/arch-01-restrictions`) |
-| OPS-02 | S1, S8 | — | pendiente | — |
+| OPS-02 | S1, S8 | worker + coordinador | hecho | `docs/feature-map.md`, job `security` semanal (rama `ib/ops-02-map`) |
 | AUTH-01 | S1, S2 | — | pendiente (riesgo alto: verificador independiente) | — |
 
 ## Detalle de OPS-01
@@ -138,3 +138,18 @@ exacto, así que un subpaquete de `internal/cli` se colaba.
 **Decisión pendiente del propietario:** prohibir `log`/`log/slog` fuera de `internal/output`. Hoy
 `log.Println` en cualquier paquete no produce hallazgo (§5.1 no lo nombra). Declarado en el README y en
 el informe; no se tapa por iniciativa del revisor.
+
+### Resultado de OPS-02 (2026-11-30)
+
+`docs/feature-map.md` nace con el formato de `AGENTS.md` §3, la tabla de dónde aterrizará cada
+funcionalidad (nombres de §5.1, tareas de §14) y la regla dura de mantenerlo en el mismo PR. El CI gana
+el **security semanal** que pide §12: `govulncheck` y auditoría de licencias con `go-licenses`, fail
+closed, sin credenciales y con `contents: read`.
+
+Review en `odd/reviews/OPS-02.md`: **rechazado en la primera pasada**. El bloqueante era mío y de una
+línea: una edición se comió el salto entre el comentario del gate y la clave `review-report:`, así que
+el job del review gate desapareció del workflow y sus propiedades se pegaran a `check`. Efecto real: el
+CI habría quedado verde en `push` sin compilar nada y la regla dura de §5.1 se habría quedado sin
+dientes. Corregido y verificado contando jobs, no listándolos. También se cerraron: el escaneo de
+licencias en fail-open, `doctor`/`version` mal asignados en el mapa, WATCH-02 ausente y el comentario
+del cron confundiendo UTC con hora local.

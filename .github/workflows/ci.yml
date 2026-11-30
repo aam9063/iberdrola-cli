@@ -8,6 +8,11 @@ name: ci
 on:
   push:
   pull_request:
+  schedule:
+    # Weekly security pass. Monday 06:00 UTC is 07:00-08:00 in Madrid depending
+    # on daylight saving, early enough to be reviewed the same morning.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
 
 # Minimal token: the workflow only reads the repository.
 permissions:
@@ -63,3 +68,47 @@ jobs:
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: bash scripts/require_review.sh "$PR_TITLE"
+
+  # Weekly security pass (docs/ARRANQUE.md section 12): vulnerabilities and
+  # licences. No credentials, no sources, nothing personal: it only reads the
+  # module graph, so it is safe to schedule. The licence rule is the project's
+  # own: AGPL never, GPL only as reference read by a human (ideenergy is GPL-3.0
+  # and was read, never copied).
+  security:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Install audit tools
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          go install github.com/google/go-licenses@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Vulnerabilities
+        run: govulncheck ./...
+      - name: Licences
+        # go-licenses csv prints "module,url,licence" per dependency, so the
+        # licence is always preceded by a comma. Fail closed: a non-zero exit
+        # means it could not resolve a licence, which is exactly the case worth
+        # stopping for; an empty table is treated as failure too, because an
+        # empty table is not a pass.
+        run: |
+          if ! go-licenses csv ./... > licences.csv; then
+            echo "::error::go-licenses could not resolve every licence; output follows"
+            cat licences.csv || true
+            exit 1
+          fi
+          echo "--- licences ---"
+          cat licences.csv
+          test -s licences.csv || { echo "::error::empty licence table"; exit 1; }
+          if grep -qiE ',(A|L)?GPL|,MPL|,EUPL|,CDDL|,CPL|,EPL' licences.csv; then
+            echo "::error::copyleft or non-permissive licence in the module graph"
+            exit 1
+          fi
