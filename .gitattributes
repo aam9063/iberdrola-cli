@@ -1,0 +1,9 @@
+# Normalize line endings: the repository is authored on Windows and consumed on Linux/macOS.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary

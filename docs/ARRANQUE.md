@@ -12,7 +12,7 @@ Versión 0.1 · 28 de noviembre de 2026 · Estado: diseño. Ningún código de e
 
 1. Haz la Ola 0 (sección 14): harness, repo con `main` y `dev`, puerta legal (H-03), cuentas (H-04) y los cuatro spikes.
 2. Si H-03 sale **no-go** para una fuente, esa fuente queda fuera. Si sale no-go para todas, el proyecto se detiene.
-3. Crea el repo `aam9063/iberdrola-cli` con `dev` como rama por defecto. Copia este archivo como `docs/ARRANQUE.md` y el `AGENTS.md` que lo acompaña a la raíz (con `CLAUDE.md` que contenga solo `@AGENTS.md`, como en trafico-cli).
+3. Crea el repo `aam9063/iberdrola-cli` con `main` como rama por defecto (decisión del 2026-11-30; ver `docs/adr/0001-workflow.md`, que sustituye a la versión anterior de este punto). Copia este archivo como `docs/ARRANQUE.md` y el `AGENTS.md` que lo acompaña a la raíz, con `README.md` en inglés y `LICENSE` MIT. **No** se crea `CLAUDE.md`: el harness es Pi.
 4. Abre gentle-shell en la carpeta del repo y pega el prompt de la sección 16.
 5. Autoriza ola por ola. Los agentes commitean, pushean, abren el PR contra `dev` y lo mergean con el CI en verde. **`main` solo la mueves tú.**
 
@@ -435,7 +435,7 @@ iberdrola-cli/
   tools/img2blocks.go                (copiado de trafico-cli)
   scripts/check.sh  scripts/require_review.sh  scripts/scrub-fixtures.sh  scripts/test-install.sh
   .github/workflows/ci.yml  .github/workflows/release.yml
-  .goreleaser.yaml  install.sh  Makefile  AGENTS.md  CLAUDE.md  LICENSE  README.md  CHANGELOG.md
+  .goreleaser.yaml  install.sh  Makefile  AGENTS.md  LICENSE  README.md  CHANGELOG.md
 ```
 
 ---
@@ -486,8 +486,8 @@ Igual que trafico-cli: subagente de contexto limpio y solo lectura, informe en `
 
 | Rama | Quién escribe | Regla |
 |---|---|---|
-| `main` | solo tú | Protegida. Solo releases. El agente nunca pushea ni mergea aquí |
-| `dev` | el agente, vía PR | Rama por defecto e integración |
+| `main` | solo tú | **Rama por defecto.** Protegida. Solo releases. El agente nunca pushea ni mergea aquí |
+| `dev` | el agente, vía PR | Integración; todo el trabajo aterriza aquí primero |
 | `ib/<id>-<slug>` | el agente | Una tarea por rama, desde `dev` |
 | `fix/<slug>` | el agente | Corrección sin ID |
 
@@ -497,7 +497,7 @@ Ciclo: `git checkout dev && git pull --ff-only` → rama → commits (Convention
 
 ## 11. AGENTS.md
 
-Va en archivo aparte (`AGENTS.md`), adaptado de tu plantilla de verificación primero y unido a ODD y RDD. `CLAUDE.md` contiene solo `@AGENTS.md`.
+Va en archivo aparte (`AGENTS.md`), adaptado de tu plantilla de verificación primero y unido a ODD y RDD. Es el único manual de agentes del repositorio: no se mantiene un `CLAUDE.md` espejo.
 
 ---
 
@@ -541,7 +541,7 @@ Prefijos: H, SPIKE, OPS, CORE, ARCH, AUTH, SRC, MODEL, TAR, CMD, MCP, TUI, WATCH
 | ID | Tarea | Depende | Criterio de aceptación |
 |---|---|---|---|
 | H-01 | Instalar y comprobar gentle-ai y gentle-shell (`gentle-ai doctor`, `review mode status`) | | `docs/adr/0001-workflow.md` con versiones y avisos, como el ADR 0002 de trafico-cli |
-| H-02 | Crear el repo con `main` y `dev` (por defecto `dev`); reglas de protección | | Reglas activas y anotadas en el ADR |
+| H-02 | Crear el repo con `main` (por defecto) y `dev`; reglas de protección | | Reglas activas y anotadas en el ADR |
 | H-03 | **Puerta legal:** leer condiciones de uso de Datadis, i-DE e Iberdrola Clientes; buscar cláusulas sobre acceso automatizado y marca; consultar por escrito si hay duda | | `docs/legal.md` con fuentes, citas y decisión go/no-go **por fuente**, firmada por ti |
 | H-04 | Cuentas: registro en Datadis, perfil avanzado en i-DE, usuario de Iberdrola Clientes | | Las tres funcionan en la web (o anotado cuál no) |
 | H-05 | Imagen original para el banner de la TUI (dibujo propio o con licencia libre, sin logo ni colores de Iberdrola) | | `assets/banner/banner.png` y su licencia anotada en el README |
@@ -554,7 +554,7 @@ Prefijos: H, SPIKE, OPS, CORE, ARCH, AUTH, SRC, MODEL, TAR, CMD, MCP, TUI, WATCH
 
 | ID | Tarea | Depende | Criterio de aceptación |
 |---|---|---|---|
-| OPS-01 | Esqueleto copiado de trafico-cli: Makefile, `scripts/check.sh`, `require_review.sh` (prefijos nuevos), CI, GoReleaser, `install.sh`, `odd/`, `AGENTS.md`, `CLAUDE.md` | H-02 | `make check` verde en los tres SO; PR de prueba hacia `dev` mergeado por el agente |
+| OPS-01 | Esqueleto copiado de trafico-cli: Makefile, `scripts/check.sh`, `require_review.sh` (prefijos nuevos), CI, GoReleaser, `install.sh`, `odd/`, `AGENTS.md` | H-02 | `make check` verde en los tres SO; PR de prueba hacia `dev` mergeado por el agente |
 | CORE-01 | Salida legible con todas las reglas de 5.2 (tablas, barras, estados con símbolo, ancho adaptable, ASCII, `NO_COLOR`, paleta propia) y `--json`, sobre de error, códigos (6.3), procedencia | OPS-01 | Golden a 100 y 60 columnas, con y sin color, UTF-8 y ASCII; test de ancho de 40 a 140; stdout limpio |
 | CORE-02 | Config XDG, permisos, escrituras atómicas | OPS-01 | Tests con HOME temporal |
 | AUTH-01 | Llavero, `auth login/status/logout`, sesión, redacción de secretos (riesgo alto) | CORE-02 | Tests de redacción; verificador independiente |
