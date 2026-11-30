@@ -1,0 +1,37 @@
+Consumo · casa (ES0021…AB1F) · semana
+16-22 nov 2026                   Datadis
+
+lun 16 nov
+  total 11,42 kWh · punta 3,10 · llano
+  4,02 · valle 4,30
+
+mar 17 nov
+  total 10,87 kWh · punta 2,95 · llano
+  3,80 · valle 4,12
+
+mié 18 nov
+  total 12,05 kWh · punta 3,40 · llano
+  4,15 · valle 4,50
+
+jue 19 nov
+  total 8,55 kWh · punta 2,20 · llano
+  3,33 · valle 3,02
+
+vie 20 nov
+  total 8,80 kWh · punta 2,05 · llano
+  3,64 · valle 3,11
+
+sáb 21 nov
+  total 8,65 kWh · punta 1,10 · llano
+  2,41 · valle 5,14
+
+dom 22 nov
+  total 9,64 kWh · punta 0,00 · llano
+  0,00 · valle 9,64
+
+Datos completos hasta el dom 22 nov a
+las 23:59 (Madrid) · consultado el 28
+nov, 17:40
+Fuente: Datadis · Proyecto
+independiente, no afiliado a Iberdrola,
+i-DE ni Datadis

@@ -26,7 +26,7 @@ cumplir dentro de sus cuentas; ninguna tarea de esta ola toca las fuentes, así 
 | ID | Specs | Ruta | Estado | Commit |
 |---|---|---|---|---|
 | OPS-01 | S1, S3, S7, S8, S9 | inline + worker | hecho | `b485565` (rama `ib/ops-01-skeleton`) |
-| CORE-01 | S1, S2 | — | pendiente tras OPS-01 | — |
+| CORE-01 | S1, S2 | worker + coordinador | hecho | `internal/output`, `internal/cli`, `testdata/render/` (rama `ib/core-01-output`) |
 | CORE-02 | S1, S2 | — | pendiente tras OPS-01 | — |
 | ARCH-01 | S1, S3 | — | pendiente tras OPS-01 | — |
 | OPS-02 | S1, S8 | — | pendiente | — |
@@ -79,3 +79,24 @@ mergear.
 - **L2.** En la misma conversación, el propietario revierte Iberdrola Clientes (riesgo asumido) y eso
   devuelve la Ola 4 a activa. No cambia el orden de esta ola, pero OPS-01 debe dejar el CI preparado
   para la matriz de tres SO que SRC-04 necesitará.
+
+### Resultado de CORE-01 (2026-11-30)
+
+`internal/output` es el único escritor de stdout: sobre JSON de §6.1, sobre de error y los 16 tipos
+con sus códigos de §6.3, decimales como cadena. `internal/cli` trae las primitivas genéricas —tabla,
+barras con alternativa ASCII, símbolos de estado con texto, ancho adaptable, paleta propia— y las dos
+muestras de §5.2 con nueve goldens. `main.go` dejó de usar `fmt.Print*`: la deuda de OPS-01 está
+cerrada.
+
+Review en `odd/reviews/CORE-01.md`: **aprobado con correcciones, aplicadas**. Las dos importantes eran
+reales y de usuario: una columna de barras con todos los ceros abortaba el render (un hogar vacío una
+semana), y la salida por tubería llevaba códigos de color porque nadie miraba si stdout era un
+terminal.
+
+**Decisiones que sobreviven, con su porqué:** los códigos SGR se escriben a mano en vez de con
+lipgloss, para que los goldens no dependan del perfil de color del entorno; el revisor lo aprobó y su
+coste (detección de terminal) ya está pagado. lipgloss sigue reservado para la TUI.
+
+**Deuda con dueño:** el ancho real de la terminal se medirá en la primera tarea de comando (hoy el
+ancho es un parámetro); el test de «sin TTY no dibuja» llega con TUI-01; el test de cada cambio de hora
+es de MODEL-01/TAR-01.

@@ -1,0 +1,17 @@
+Consumo · casa (ES0021…AB1F) · semana 16-22 nov 2026
+                                                     Datadis
+
+lun 16  11,42 kWh   3,10   4,02   4,30  ████████████
+mar 17  10,87 kWh   2,95   3,80   4,12  ████████████
+mié 18  12,05 kWh   3,40   4,15   4,50  ████████████
+jue 19   8,55 kWh   2,20   3,33   3,02  ▆▆▆▆▆▆▆▆▆▆▆▆
+vie 20   8,80 kWh   2,05   3,64   3,11  ▆▆▆▆▆▆▆▆▆▆▆▆
+sáb 21   8,65 kWh   1,10   2,41   5,14  ▆▆▆▆▆▆▆▆▆▆▆▆
+dom 22   9,64 kWh   0,00   0,00   9,64  ▇▇▇▇▇▇▇▇▇▇▇▇
+────────────────────────────────────────────────────
+Total   69,98 kWh  14,80  21,35  33,83
+
+Datos completos hasta el dom 22 nov a las 23:59 (Madrid) ·
+consultado el 28 nov, 17:40
+Fuente: Datadis · Proyecto independiente, no afiliado a
+Iberdrola, i-DE ni Datadis
