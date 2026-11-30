@@ -24,9 +24,9 @@ orden de los commits de la ola; el detalle técnico de cada decisión vive en `d
 
 | ID | Specs | Ruta | Estado | Commit |
 |---|---|---|---|---|
-| H-01 | S4, S5 | inline | hecho | `docs/adr/0001-workflow.md` |
-| H-02 | S1, S2, S3, S6 | inline | hecho | `docs/ARRANQUE.md`, `LICENSE`, `README.md`, `.gitattributes`, reglas de protección |
-| H-03 | S4 | inline + explorador de solo lectura | borrador para firma | `docs/legal.md` |
+| H-01 | S4, S5 | inline | hecho | `de8bc5e` — `docs/adr/0001-workflow.md`, este documento |
+| H-02 | S1, S2, S3, S6 | inline | hecho | `fb8049b` — `docs/ARRANQUE.md`, `LICENSE`, `README.md`, `.gitattributes`; protección activa en `main` y `dev` |
+| H-03 | S4 | inline + explorador de solo lectura | **borrador entregado, esperando firma** | `docs/legal.md` (rama `ib/h-03-legal-gate`, PR abierto a propósito) |
 | H-04 | S4 | humano | bloqueado por H-03 | — |
 | H-05 | S4 | humano | bloqueado por H-03 | — |
 | SPIKE-01..04 | S4 | humano | bloqueado por H-03 y H-04 | — |
@@ -42,3 +42,7 @@ orden de los commits de la ola; el detalle técnico de cada decisión vive en `d
 - **L3.** Decisión de hoy: el push inicial ya está hecho (commit `1e5474f`, `main` por defecto). La
   Ola 0 empieza por H-01 y H-02; H-03 se entrega como borrador y la puerta se cierra con la firma
   humana por fuente.
+- **L4.** Hallazgo de H-03: los tres dominios oficiales devuelven 403/503 a cualquier descarga que no
+  sea de un navegador, así que un agente no puede cerrar la puerta legal por sí mismo. `docs/legal.md`
+  entrega citas de segunda mano (marcadas), las preguntas abiertas por fuente y una tabla de decisión
+  vacía para firmar. El PR de H-03 se deja abierto: la tarea no está cerrada.
