@@ -139,6 +139,7 @@ Las capas 1 y 2 ponen el CI en **rojo**. Las 3 a 5 son blandas: se pueden olvida
 | Solo `internal/auth` toca el llavero | `internal/arch` |
 | Nada de `float64` para kWh ni € en `internal/model`, `internal/tariff` ni en el render | test anti-float en `scripts/check.sh` |
 | stdout solo desde `internal/output`; nada de `fmt.Print*` en otros paquetes | test de `internal/arch` |
+| Ni `log` ni `log/slog` fuera de `internal/output`: el diagnóstico tiene una sola puerta | test de `internal/arch` |
 | Ninguna fixture contiene CUPS, DNI/NIE, IBAN, JWT, correo ni nombre real | test de fixtures en `scripts/check.sh` |
 | Ningún secreto aparece en stdout, stderr ni JSON de error | tests de redacción en `internal/auth` |
 | El MCP no expone herramientas con `Mutating: true` ni herramienta de login | test de sesión sobre `tools/list` |

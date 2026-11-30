@@ -69,10 +69,17 @@ const (
 	// f.Stat — is accepted as an in-package use: the callee is under the
 	// same scan, but its body is not resolvable, so a local function that
 	// WRITES the stream it receives is a documented limitation covered by
-	// the review gate. Blind spots: the std log package (its default
-	// logger writes to stderr) and anything inside third-party
+	// the review gate. Blind spots: anything inside third-party
 	// dependencies.
 	RuleStdoutOnlyOutput = "stdout-only-output"
+
+	// RuleDiagnosticsOnlyOutput (AGENTS.md 5.1, decided by the owner on
+	// 2026-11-30): the std log and log/slog packages are banned outside
+	// internal/output. Their loggers write to stderr by default, which is
+	// the same process stream this project keeps behind one door, and a
+	// stray log line is exactly the diagnostic that escapes review. This
+	// closes the blind spot the first version of the suite declared.
+	RuleDiagnosticsOnlyOutput = "diagnostics-only-output"
 
 	// RuleAntiFloat (AGENTS.md 5.1): no float64 or float32 identifier and no
 	// ParseFloat call in internal/model, internal/tariff or the render path

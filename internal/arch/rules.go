@@ -51,6 +51,14 @@ func (c *fileChecker) checkImport(spec *ast.ImportSpec) {
 			"package %s cannot import \"os\" (docs/ARRANQUE.md 8.2)", c.pkg)
 	}
 
+	// Rule 6b: the std log and log/slog packages, outside internal/output.
+	// Their default logger writes to stderr, the same stream the project keeps
+	// behind one door (AGENTS.md 5.1, decided 2026-11-30).
+	if (p == "log" || p == "log/slog") && c.pkg != "internal/output" {
+		c.add(RuleDiagnosticsOnlyOutput, spec.Pos(),
+			"cannot import %q: diagnostics go through internal/output (AGENTS.md 5.1)", p)
+	}
+
 	// Rule 5: only internal/auth touches the keyring.
 	for _, kp := range keyringPackages {
 		if p == kp || hasPathPrefix(p, kp+"/") {

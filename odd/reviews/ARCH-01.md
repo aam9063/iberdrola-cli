@@ -84,3 +84,25 @@ como decisión del propietario y la 6 como limitación documentada. Sin bloquean
 
 Lo que este PR compra, en una línea: la tabla de §5.1 deja de ser una intención y pasa a ser algo que
 rompe el CI, con la prueba de que muerde en cada regla.
+
+---
+
+## Adenda (2026-11-30, tras la decisión del propietario sobre `log`)
+
+La revisión original declaró un límite conocido: `log.Println` no producía hallazgo porque §5.1 no nombraba
+el paquete. El propietario decidió cerrarlo: **`log` y `log/slog` prohibidos fuera de `internal/output`**.
+Regla nueva, `diagnostics-only-output`, con fixture doble (`internal/cli` con los dos imports, y
+`internal/output` usándolo como caso legítimo).
+
+**Verificación, que es la que este cambio puede tener:**
+
+- `TestRuleDiagnosticsOnlyOutput` fija los dos hallazgos con su mensaje exacto, y el fixture limpio
+  (`internal/output`) demuestra que la regla es sobre la frontera y no sobre el paquete.
+- **Control negativo sobre el árbol real**: un `import "log"` en `internal/cli` rompe `TestRealTreeClean`
+  con `cannot import "log": diagnostics go through internal/output`. Retirado, verde.
+- `bash scripts/check.sh --strict` verde.
+
+**Sin revisor de contexto limpio, y el motivo escrito**: es una regla aditiva de 40 líneas cuya política
+acaba de fijar el propietario, sin decisiones de diseño propias, y su prueba son los controles negativos
+de arriba más el propio CI. Gastar un turno de revisor aquí sería ceremonia; el criterio se aplicó donde
+había sustancia (los tres bloqueantes de la parte 1 y los dos de la parte 2).

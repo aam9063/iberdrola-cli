@@ -295,3 +295,23 @@ func TestScanRequiresModuleRoot(t *testing.T) {
 		t.Fatal("Scan of a directory without go.mod must fail loudly")
 	}
 }
+
+// TestRuleDiagnosticsOnlyOutput proves the std log packages are rejected
+// outside internal/output and accepted inside it: the owner's decision of
+// 2026-11-30 closed the blind spot the first version declared. Two findings,
+// one per import, because a dot or aliased import cannot hide an import path.
+func TestRuleDiagnosticsOnlyOutput(t *testing.T) {
+	got := scanFixtures(t, "log-outside-output")
+	assertFindings(t, got, []Finding{
+		{
+			Rule: RuleDiagnosticsOnlyOutput,
+			File: "internal/cli/logging.go",
+			Msg:  `cannot import "log": diagnostics go through internal/output (AGENTS.md 5.1)`,
+		},
+		{
+			Rule: RuleDiagnosticsOnlyOutput,
+			File: "internal/cli/logging.go",
+			Msg:  `cannot import "log/slog": diagnostics go through internal/output (AGENTS.md 5.1)`,
+		},
+	})
+}

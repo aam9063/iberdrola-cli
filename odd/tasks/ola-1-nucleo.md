@@ -181,3 +181,10 @@ una tubería** (`echo x | iberdrola auth login` → `usage`, exit 2), y **`logou
 Review en `odd/reviews/AUTH-01.md` (sección de la parte 2): **dos bloqueantes** —el contrato ASCII roto,
 con los goldens «ascii» fijando la violación, y las notas de login/logout sin envolver, que se salían del
 ancho entre 40 y 63 columnas— corregidos y verificados (`LC_ALL=C` → 0 bytes no-ASCII en el binario).
+
+### Adenda: la regla de `log` (2026-11-30)
+
+El propietario decidió cerrar el límite que declaró ARCH-01: `log` y `log/slog` quedan prohibidos fuera de
+`internal/output` (regla `diagnostics-only-output`), con fixture doble y control negativo sobre el árbol
+real. Y decidió también **diferir H-05 (el banner) a la Ola 7**, donde se diseña junto al marco que lo
+integra y se revisa en la grabación VHS.
