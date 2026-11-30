@@ -6,13 +6,13 @@ Versión 0.1 · 28 de noviembre de 2026 · Estado: diseño. Ningún código de e
 
 **Aviso de estado.** trafico-cli lee datos abiertos con licencia CC BY. Este proyecto no: lee **tus datos privados** de tu cuenta, a través de APIs que Iberdrola no documenta para terceros (salvo Datadis, que es la plataforma del sector). Es el mismo carril que vodafone-cli o renfe-cli. Por eso la Ola 0 tiene una **puerta legal con decisión go/no-go** (H-03) y spikes de reconocimiento antes de escribir código de acceso. La sección 2 separa lo confirmado de lo que no.
 
-**Estado de la puerta legal (2026-11-30).** `docs/legal.md` recoge el texto de las condiciones leído en origen y la decisión **firmada** por el propietario: **Datadis go condicionado, i-DE go condicionado, Iberdrola Clientes no-go por ahora**. Quedan dos condiciones sin cumplir, ambas dentro de las cuentas del propietario: las condiciones de la API de Datadis (bloquea SPIKE-01) y lo aceptado al registrarse en i-DE (bloquea SPIKE-02). **La v1 es, por tanto, Datadis más i-DE: consumo, potencia, contador e ICP. Las facturas quedan fuera de la v1** y toda tarea que las toca está marcada como reservada.
+**Estado de la puerta legal (2026-11-30).** `docs/legal.md` recoge el texto de las condiciones leído en origen y la decisión **firmada** por el propietario: **Datadis go condicionado, i-DE go condicionado, Iberdrola Clientes go con riesgo asumido**. Quedan dos condiciones sin cumplir, ambas dentro de las cuentas del propietario: las condiciones de la API de Datadis (bloquea SPIKE-01) y lo aceptado al registrarse en i-DE (bloquea SPIKE-02). Iberdrola Clientes no tiene condiciones publicadas: el propietario asumió el riesgo el 2026-11-30, y eso es una decisión con fecha, no un permiso. **La v1 cubre las tres fuentes: consumo, potencia, contador, ICP y facturas.**
 
 ---
 
 ## 0. Cómo usar este documento
 
-1. Haz la Ola 0 (sección 14): harness, repo con `main` y `dev`, puerta legal (H-03), cuentas (H-04) y los spikes. SPIKE-03 (Iberdrola Clientes) está reservado y no se ejecuta salvo que reabras esa fuente.
+1. Haz la Ola 0 (sección 14): harness, repo con `main` y `dev`, puerta legal (H-03), cuentas (H-04) y los spikes. Los cuatro spikes están activos: SPIKE-03 (Iberdrola Clientes) entra con riesgo asumido, no con permiso escrito.
 2. Si H-03 sale **no-go** para una fuente, esa fuente queda fuera. Si sale no-go para todas, el proyecto se detiene. Solo se toca una fuente cuya fila de `docs/legal.md` lleve tu firma.
 3. Crea el repo `aam9063/iberdrola-cli` con `main` como rama por defecto (decisión del 2026-11-30; ver `docs/adr/0001-workflow.md`, que sustituye a la versión anterior de este punto). Copia este archivo como `docs/ARRANQUE.md` y el `AGENTS.md` que lo acompaña a la raíz, con `README.md` en inglés y `LICENSE` MIT. **No** se crea `CLAUDE.md`: el harness es Pi.
 4. Abre gentle-shell en la carpeta del repo y pega el prompt de la sección 16.
@@ -45,7 +45,7 @@ Ejemplos de uso real con un agente:
 - **No es oficial** ni está afiliado a Iberdrola, i-DE ni Datadis (sección 2.6).
 - **No saca tus datos de tu máquina** salvo hacia la propia fuente y hacia los destinos de aviso que tú configures (P-07).
 - **No lleva un LLM dentro.** Determinista; el agente razona.
-- **No trata facturas en la v1.** Iberdrola Clientes queda fuera hasta que su puerta legal se reabra (`docs/legal.md`, D-11).
+- **Facturas con riesgo asumido.** Iberdrola Clientes entra en la v1 por decisión del propietario del 2026-11-30: sus condiciones de uso no están publicadas, así que no hay permiso escrito y la fila de `docs/legal.md` lo dice. Solo lectura y sin reclamaciones: esta CLI no envía nada a la comercializadora.
 - **No calcula el importe de una factura futura en la v1.** Eso exige precios de mercado y peajes; queda como decisión abierta (D-06).
 
 ### 1.2 Por qué es distinta de lo que ya existe
@@ -73,9 +73,9 @@ No he visto **ninguna CLI en Go ni ningún servidor MCP** que junte distribuidor
 |---|---|---|---|
 | **Datadis** (`datadis.es`) | Plataforma creada por las distribuidoras españolas | Suministros (CUPS), consumo horario, potencias máximas, datos de contrato. Vale también si tu distribuidora no es i-DE | Usuario y contraseña de Datadis; API privada asociada a tu cuenta |
 | **i-DE** (`www.i-de.es`) | Distribuidora del grupo Iberdrola | Contador: lectura instantánea, estado del ICP, consumo y generación por periodo, potencias máximas | Usuario de i-DE con **perfil avanzado** para descargar datos |
-| **Iberdrola Clientes** (`iberdrola.es` y su app) | Comercializadora | Facturas, contrato, tarifa | **Fuera de la v1** (H-03 no-go por ahora: condiciones de la app no públicas, API sin documentar) |
+| **Iberdrola Clientes** (`iberdrola.es` y su app) | Comercializadora | Facturas, contrato, tarifa | **En la v1 con riesgo asumido** (condiciones de la app no públicas; API sin documentar; decisión firmada el 2026-11-30) |
 
-Regla de producto: **los datos del contador vienen de la distribuidora, no de quien te vende la luz.** Por eso el consumo se pide primero a Datadis o a i-DE. Las facturas, que solo tiene la comercializadora, quedan reservadas.
+Regla de producto: **los datos del contador vienen de la distribuidora, no de quien te vende la luz.** Por eso el consumo se pide primero a Datadis o a i-DE, y las facturas a Iberdrola Clientes.
 
 ### 2.2 Lo confirmado
 
@@ -94,7 +94,7 @@ Regla de producto: **los datos del contador vienen de la distribuidora, no de qu
 | ¿Permiten las condiciones de uso de Datadis y de i-DE el acceso automatizado de un usuario a sus propios datos? Los textos públicos no lo prohíben ni lo autorizan; faltan las condiciones de la API de Datadis (tras el login) y lo que aceptaste al registrarte en i-DE | H-03, con tus dos comprobaciones |
 | Documentación oficial de la API de Datadis, límites, caducidad del token, si hace falta marcar "API pública" | SPIKE-01 |
 | Forma real de las respuestas de i-DE, sesión, captcha o doble factor, límites | SPIKE-02 |
-| ¿Hay API usable de Iberdrola Clientes? ¿Pide doble factor? ¿Las facturas se descargan como PDF? | SPIKE-03, **reservado**: solo si H-03 reabre esa fuente |
+| ¿Hay API usable de Iberdrola Clientes? ¿Pide doble factor? ¿Las facturas se descargan como PDF? | SPIKE-03 |
 | Periodos de la tarifa 2.0TD y festivos que cuentan como valle | SPIKE-04 |
 | Si un uso recurrente provoca bloqueos de cuenta (hay usuarios de Home Assistant que lo temen) | SPIKE-01 y SPIKE-02, con medición |
 
@@ -114,7 +114,7 @@ Todo lo que maneja esta CLI es dato personal: CUPS, dirección, titular, consumo
 
 - El README, `doctor`, la skill y el MCP dicen: **"Proyecto independiente, no afiliado ni respaldado por Iberdrola, i-DE ni Datadis."**
 - Sin logos ni colores corporativos ni nada que sugiera oficialidad. El nombre `iberdrola-cli` sigue la convención de `vodafone-cli`; H-03 confirma que no hay problema de marca (si lo hay, se renombra antes de publicar).
-- Cada respuesta lleva `source` (`datadis` o `ide`; `clientes` queda reservado) y `fetched_at`.
+- Cada respuesta lleva `source` (`datadis`, `ide` o `clientes`) y `fetched_at`.
 
 ---
 
@@ -166,9 +166,9 @@ Serie de puntos `{start, end, kwh, status}` con `status` ∈ `real`, `estimated`
 
 `meter now`: `{read_at, instant_power_w, cumulative_kwh}`. `icp status`: `{state: on|off|unknown, checked_at}`.
 
-### 4.5 Factura (reservado, fuera de la v1)
+### 4.5 Factura
 
-`{id, issued_at, period_from, period_to, amount_eur, energy_kwh, status: paid|pending|unknown, has_pdf}`. Sin IBAN ni dirección. Solo se implementa si H-03 reabre Iberdrola Clientes (D-11); no se crean tipos ni esquemas hasta entonces.
+`{id, issued_at, period_from, period_to, amount_eur, energy_kwh, status: paid|pending|unknown, has_pdf}`. Sin IBAN ni dirección. Entra en la v1 con riesgo asumido (D-11); el parser descarta IBAN, dirección y titular antes de que nada llegue al modelo.
 
 ### 4.6 Periodos de la tarifa 2.0TD
 
@@ -193,7 +193,7 @@ Binario `iberdrola` (D-02). Comandos y flags en inglés, salida en español, com
 | `power max --supply casa --year 2026` | Datadis o i-DE | Potencias máximas frente a la contratada |
 | `meter now --supply casa` | i-DE | Lectura instantánea (cortesía 2.4) |
 | `icp status --supply casa` | i-DE | Estado del ICP |
-| `bill list` · `bill show <id>` · `bill download <id> --out <dir>` | Iberdrola Clientes | **Reservado, no existe en la v1.** Hasta entonces `iberdrola bill` no se registra y cualquier intento devuelve el error `usage` de comando desconocido; si se pide la fuente `clientes`, el error es `source_unsupported` (código 2) |
+| `bill list` · `bill show <id>` · `bill download <id> --out <dir>` | Iberdrola Clientes | Facturas. `download` escribe solo en `--out` y no sobrescribe sin `--yes` |
 | `watch add/list/remove/check/run` · `watch service install/uninstall/status` | | Vigilancias (v0.2) |
 | `sources status` | | Salud de cada fuente: última respuesta, latencia, `data_through` |
 | `mcp` | | Servidor MCP por stdio (sección 6.6) |
@@ -261,7 +261,7 @@ Misma arquitectura y mismas reglas que la Ola 6 de trafico-cli (`odd/tasks/ola-6
 
 - **T-S1. Cuándo se abre.** `iberdrola` sin argumentos, con stdin y stdout en una terminal, abre la TUI. En una tubería, en CI o bajo un agente imprime la ayuda y **nunca** dibuja.
 - **T-S2. Apertura.** Banner a color convertido de una imagen propia a medios bloques con el `tools/img2blocks.go` de trafico-cli (`//go:generate`, tamaños adaptables y cuantización de paleta), el nombre `IBERDROLA-CLI` encima del dibujo, y un **menú de inicio** con descripción de cada opción. `q`, `esc` y `ctrl+c` salen del menú: no es una trampa. **El dibujo es original** (por ejemplo una torre de alta tensión o un contador), sin logo ni colores de Iberdrola.
-- **T-S3. Vistas.** `1` Resumen (consumo de hoy y de ayer si hay dato, mes en curso frente al anterior, potencia máxima del mes frente a la contratada, estado de las fuentes), `2` Consumo (día, semana y mes con barras; `←`/`→` cambian de periodo), `3` Periodos (punta, llano y valle del mes), `4` Potencia (máximas por mes frente a la contratada), `5` Contador (lectura instantánea y estado del ICP bajo petición con `r`, respetando el límite de 15 minutos y mostrando cuándo se puede volver a pedir), `?` Ayuda (la vista Facturas queda reservada con la fuente). Con `esc` se vuelve al menú.
+- **T-S3. Vistas.** `1` Resumen (consumo de hoy y de ayer si hay dato, mes en curso frente al anterior, potencia máxima del mes frente a la contratada, estado de las fuentes), `2` Consumo (día, semana y mes con barras; `←`/`→` cambian de periodo), `3` Periodos (punta, llano y valle del mes), `4` Potencia (máximas por mes frente a la contratada), `5` Contador (lectura instantánea y estado del ICP bajo petición con `r`, respetando el límite de 15 minutos y mostrando cuándo se puede volver a pedir), `6` Facturas (lista y detalle con `enter`), `?` Ayuda. Con `esc` se vuelve al menú.
 - **T-S4. Estilo.** Ventana con borde redondeado ensamblado a mano con anchura exacta medida en celdas, barra de título con vista, suministro (alias y CUPS enmascarado) y fuente, y barra de atajos al pie que se degrada por prioridad (`q salir` nunca desaparece). Las pantallas de datos muestran un recorte nítido del banner, no una versión encogida. Paleta oscura propia con dos acentos.
 - **T-S5. Selector de suministro.** `s` abre la lista de suministros por alias; la elección sobrevive al cambio de vista y aparece en la barra de título.
 - **T-S6. Carga.** Cada vista carga en una goroutine con indicador y error legible (incluido `auth_required`: "ejecuta `iberdrola auth login` en otra terminal"). La interfaz nunca se bloquea esperando a la red.
@@ -366,7 +366,7 @@ Reglas:
 - **S2.** Cada resultado es el mismo JSON que `--json`.
 - **S3.** Registro con marca `Mutating` por herramienta; v1 no expone ninguna que escriba, y un test sobre el `tools/list` real lo comprueba. Candidatas futuras, documentadas y no implementadas: rearme del ICP, envío de lectura.
 - **S4.** **No hay herramienta de login.** Si falta sesión, la herramienta devuelve `isError` con `auth_required` y el texto "ejecuta `iberdrola auth login` en tu terminal". Las credenciales nunca pasan por el protocolo.
-- **S5.** No hay herramientas de facturas en la v1 (la fuente está fuera). Si se reabre, `bill download` no se expone nunca en la v1 de esa fuente (escribe archivos en disco).
+- **S5.** `bill download` no se expone en el MCP (escribe archivos en disco). Las herramientas de facturas son de lectura y devuelven el mismo JSON que `--json`.
 - **S6.** Esquemas como resources (`iberdrola://schemas/<nombre>`) y recetas como prompts.
 - **S7.** `docs/mcp.md` explica que **el cliente MCP sí recibe tus datos** (y con ellos, el proveedor del modelo que uses). Es decisión del usuario; el README lo dice en claro.
 
@@ -519,7 +519,7 @@ Copia de `.github/workflows/ci.yml` de trafico-cli con estos cambios:
 
 | Riesgo | Mitigación |
 |---|---|
-| Las condiciones de uso prohíben el acceso automatizado | H-03 con go/no-go por fuente y condiciones firmadas; Datadis primero porque está pensada para dar acceso; Iberdrola Clientes fuera de la v1 |
+| Las condiciones de uso prohíben el acceso automatizado | H-03 con go/no-go por fuente y condiciones firmadas; Datadis primero porque está pensada para dar acceso; Iberdrola Clientes entra con riesgo asumido y ese riesgo está escrito en `docs/legal.md` |
 | i-DE suspende la cuenta (su aviso legal se reserva el derecho de exclusión) | Riesgo asumido en la firma de H-03; cortesía, parar ante 403/429, solo tu cuenta, sin uso comercial |
 | Bloqueo de cuenta por uso recurrente | Cortesía (2.4), caché, intervalos mínimos, parar ante 429/403 |
 | Fuga de credenciales | Llavero, nunca en config ni logs, sin login por MCP, tests de redacción, riesgo alto en `internal/auth` |
@@ -544,12 +544,12 @@ Prefijos: H, SPIKE, OPS, CORE, ARCH, AUTH, SRC, MODEL, TAR, CMD, MCP, TUI, WATCH
 |---|---|---|---|
 | H-01 | Instalar y comprobar gentle-ai y gentle-shell (`gentle-ai doctor`, `review mode status`) | | `docs/adr/0001-workflow.md` con versiones y avisos, como el ADR 0002 de trafico-cli |
 | H-02 | Crear el repo con `main` (por defecto) y `dev`; reglas de protección | | Reglas activas y anotadas en el ADR |
-| H-03 | **Puerta legal:** copiar `legal.md` a `docs/legal.md`, hacer tus dos comprobaciones (condiciones de la API de Datadis en tu área privada; condiciones aceptadas al registrarte en i-DE), anotar fecha y resultado, y **firmar** cada fila que quieras abrir. Propuesta ya redactada: Datadis go condicionado, i-DE go condicionado, Iberdrola Clientes no-go | | `docs/legal.md` con decisión por fuente y tu firma. Sin firma en una fila, esa fuente no se toca |
+| H-03 | **Puerta legal:** hacer tus dos comprobaciones (condiciones de la API de Datadis en tu área privada; condiciones aceptadas al registrarte en i-DE) y anotar fecha y resultado. Las tres filas están firmadas: Datadis go condicionado, i-DE go condicionado, Iberdrola Clientes go con riesgo asumido | | `docs/legal.md` con decisión por fuente y tu firma. Sin firma en una fila, esa fuente no se toca |
 | H-04 | Cuentas: registro en Datadis y perfil Avanzado en i-DE (exige copia del DNI o NIE) | H-03 | Las dos funcionan en la web (o anotado cuál no) |
 | H-05 | Imagen original para el banner de la TUI (dibujo propio o con licencia libre, sin logo ni colores de Iberdrola) | | `assets/banner/banner.png` y su licencia anotada en el README |
 | SPIKE-01 | Datadis: documentación oficial, login, token y caducidad, endpoints, retraso real de datos, límites; capturar respuestas | H-03, H-04 | `docs/fuentes.md#datadis`, `testdata/datadis/` anonimizado |
 | SPIKE-02 | i-DE: login, sesión, contratos, consumo, potencias, lectura instantánea (tiempo de respuesta real), estado ICP; captcha o doble factor | H-03, H-04 | `docs/fuentes.md#ide`, `testdata/ide/` anonimizado |
-| SPIKE-03 | **Reservado.** Iberdrola Clientes: ¿hay API usable? login, facturas, PDF, doble factor. Solo se ejecuta si D-11 reabre la fuente con firma | H-03 (fila Clientes firmada go) | `docs/fuentes.md#clientes` con decisión: entra o no |
+| SPIKE-03 | Iberdrola Clientes: ¿hay API usable? login, facturas, PDF, doble factor. Entra con riesgo asumido (D-11), no con permiso escrito | H-03, H-04 | `docs/fuentes.md#clientes` con decisión: entra o no |
 | SPIKE-04 | Periodos 2.0TD, fines de semana y festivos nacionales; 10 casos de referencia a mano | | `docs/tarifas.md` y `testdata/tariff/` revisados por ti |
 
 ### Ola 1: núcleo
@@ -580,7 +580,7 @@ Prefijos: H, SPIKE, OPS, CORE, ARCH, AUTH, SRC, MODEL, TAR, CMD, MCP, TUI, WATCH
 | SRC-03 | Lectura instantánea y estado ICP con límite de 15 minutos | SRC-02 | Una segunda llamada antes de tiempo devuelve la anterior marcada como caché, sin red |
 | CMD-02 | `meter now`, `icp status`; i-DE como alternativa en `consumption` y `power max` | SRC-03, CMD-01 | Golden |
 
-### Ola 4: facturas (reservada, fuera de la v1; solo si D-11 reabre Iberdrola Clientes)
+### Ola 4: facturas (activa: Iberdrola Clientes entra con riesgo asumido, D-11)
 
 | ID | Tarea | Depende | Criterio de aceptación |
 |---|---|---|---|
@@ -614,7 +614,7 @@ Prefijos: H, SPIKE, OPS, CORE, ARCH, AUTH, SRC, MODEL, TAR, CMD, MCP, TUI, WATCH
 | TUI-02 | Banner original con `tools/img2blocks.go`, nombre encima, menú de inicio con descripciones, `q`/`esc`/`ctrl+c` salen, `esc` vuelve al menú | TUI-01, H-05 | Grabación VHS revisada a ojo; sin logo ni colores corporativos |
 | TUI-03 | Vistas Resumen, Consumo y Periodos con barras, `←`/`→` entre periodos, carga asíncrona y errores legibles | TUI-01, CMD-01 | Tests del modelo; `auth_required` se ve como mensaje, no como pánico |
 | TUI-04 | Vistas Potencia y Contador (límite de 15 minutos visible), selector de suministro `s` | TUI-03, CMD-02 | Tests del modelo; la lectura no se repite antes de tiempo |
-| TUI-05 | Ayuda `?` y pulido de atajos. La vista Facturas queda reservada con la Ola 4 | TUI-03 | Tests del modelo |
+| TUI-05 | Vista Facturas con detalle y ayuda `?` | TUI-03, CMD-03 | Tests del modelo |
 | TUI-06 | Demo VHS y GIF para el README; recorte nítido del banner en las pantallas de datos | TUI-04 | GIF en `assets/`, revisado por ti |
 
 ### Ola 8: publicación
@@ -638,11 +638,11 @@ Prefijos: H, SPIKE, OPS, CORE, ARCH, AUTH, SRC, MODEL, TAR, CMD, MCP, TUI, WATCH
 | D-04 | Biblioteca de llavero | Elegir en AUTH-01 una pure Go que compile con `CGO_ENABLED=0` en los tres SO |
 | D-05 | Job nocturno contra las fuentes reales | No en GitHub (exigiría tus credenciales como secreto). `make live` local antes de cada release |
 | D-06 | Estimación del importe de la factura en curso | Fuera de la v1 |
-| D-07 | Vistas de la TUI | Las de 5.4; la vista Facturas queda reservada con la fuente. Buscador por texto como el de provincias de trafico-cli: no hace falta en la v1 (hay pocos suministros) |
+| D-07 | Vistas de la TUI | Las de 5.4, Facturas incluida (la fuente entra con riesgo asumido). Buscador por texto como el de provincias de trafico-cli: no hace falta en la v1 (hay pocos suministros) |
 | D-08 | ¿Pueden los agentes mergear a `dev`? | Sí, como en trafico-cli (ADR 0002), solo con CI verde e informe de review |
 | D-09 | Escrituras por MCP (rearme ICP, lecturas) | Ola futura, con `Mutating: true` y confirmación explícita por llamada |
 | D-10 | Modelos de implementador, revisor y verificador | Distintos; el verificador de `auth`, `source` y `tariff`, el más capaz que tengas |
-| D-11 | Reabrir Iberdrola Clientes | No en la v1. Se reabre si lees las condiciones de la App dentro de tu cuenta y no prohíben el acceso automatizado: anótalo en `docs/legal.md`, firma una fila nueva y activa SPIKE-03 y la Ola 4 |
+| D-11 | Iberdrola Clientes | **Cerrada el 2026-11-30: entra con riesgo asumido.** Sus condiciones no están publicadas, así que no hay permiso escrito; el propietario decidió asumir el riesgo. Si algún día lee las condiciones dentro de su cuenta, se anotan en `docs/legal.md` y la fila pasa a go condicionado o a no-go |
 
 ---
 
@@ -651,7 +651,7 @@ Prefijos: H, SPIKE, OPS, CORE, ARCH, AUTH, SRC, MODEL, TAR, CMD, MCP, TUI, WATCH
 ```
 Lee docs/ARRANQUE.md, docs/legal.md, docs/fuentes.md, docs/tarifas.md y AGENTS.md.
 Confirma que docs/legal.md tiene la fila de Datadis con "go" y mi firma, y que he anotado el resultado de leer las condiciones de su API. Si no, para y avísame.
-Solo toca i-DE si su fila también lleva mi firma. Iberdrola Clientes está fuera de la v1: no crees nada para esa fuente.
+Solo toca i-DE si su fila también lleva mi firma. Iberdrola Clientes entra con riesgo asumido: se puede crear `internal/source/clientes`, pero solo lectura, sin reclamaciones y sin ninguna escritura a la cuenta.
 
 Trabajamos con ODD y RDD: Authorize, Explore, Resolve uncertainty, Classify,
 Track, Implement, Close. El bucle de AGENTS.md §1 es obligatorio en cada tarea.

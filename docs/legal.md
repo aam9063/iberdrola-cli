@@ -1,11 +1,12 @@
 # Puerta legal (H-03)
 
 > **ESTADO: FIRMADA POR EL PROPIETARIO EL 2026-11-30.**
-> Datadis: go condicionado · i-DE: go condicionado · Iberdrola Clientes: no-go por ahora.
+> Datadis: go condicionado · i-DE: go condicionado · Iberdrola Clientes: go con **riesgo asumido**.
 > Las condiciones de cada fila son vinculantes y sobreviven a la firma: dos de ellas siguen sin
 > cumplirse porque exigen entrar en las cuentas del titular (sección 6, pasos 2 y 3), y mientras no
-> se cumplan esa fuente no se toca. La v1 es Datadis + i-DE: consumo, potencia, contador e ICP.
-> Lo que sigue son hechos observados y una decisión del propietario, no un dictamen jurídico.
+> se cumplan esa fuente no se toca. La v1 cubre las tres fuentes: consumo, potencia, contador, ICP y
+> facturas.
+> Lo que sigue son hechos observados y decisiones del propietario, no un dictamen jurídico.
 
 ## 1. Qué decide esta puerta
 
@@ -252,7 +253,7 @@ columna central son vinculantes: no son recomendaciones.
 |---|---|---|---|---|
 | Datadis | ☒ go (condicionado) ☐ no-go | 1. Solo la cuenta del propio titular, solo lectura, sin gestionar autorizaciones de terceros. 2. **Antes de SPIKE-01**, el propietario lee las condiciones y límites de la API en su área privada (tras iniciar sesión) y anota aquí fecha y resultado; si prohíben el uso automatizado o fijan un límite, se respeta o la decisión pasa a no-go. 3. Cortesía por defecto: intervalo mínimo, caché, parada ante `429`/`403`/captcha. 4. Sin servidor, sin cesión ni agregación de datos. | 2026-11-30 | **firmado: Albert · 2026-11-30** (condiciones pendientes: nº 2) |
 | i-DE | ☒ go (condicionado) ☐ no-go | 1. Solo la cuenta del propio titular con perfil Avanzado, solo lectura. 2. **Sin ningún uso comercial** (el aviso legal lo prohíbe): proyecto abierto sin servicio alojado, sin venta ni suscripción. 3. Los endpoints no están documentados: pueden cambiar o cerrarse; la CLI degrada con un error honesto, nunca reintenta en bucle. 4. Parar ante `429`, `403`, captcha o segundo factor; no eludirlos nunca. 5. Respetar `robots.txt` (no tocar `/consumidores/inicio.html/`) y `User-Agent` honesto. 6. Datadis es la fuente preferente: i-DE solo para lo que Datadis no da (contador, ICP). 7. El propietario revisa lo que aceptó al registrarse en el Área Clientes y anota aquí fecha y resultado; si hay una prohibición expresa de automatización, pasa a no-go. 8. Se asume el riesgo de que i-DE ejerza su derecho de exclusión (suspender la cuenta del titular). | 2026-11-30 | **firmado: Albert · 2026-11-30** (condiciones pendientes: nº 7) |
-| Iberdrola Clientes | ☐ go ☒ no-go (por ahora) | Fuera de la v1. Motivos: condiciones de la App aceptadas al registrarse y no publicadas; sin documentación de la API; sin cláusula que autorice el acceso automatizado; valor propio bajo (solo facturas, y el `robots.txt` excluye los PDF). **Reapertura:** el propietario lee las condiciones de la App dentro de su cuenta, anota aquí fecha y resultado, y firma una fila nueva. | 2026-11-30 | **firmado: Albert · 2026-11-30** (no-go; cerrada hasta reapertura) |
+| Iberdrola Clientes | ☒ go (riesgo asumido) ☐ no-go | 1. **No hay condiciones publicadas del área de cliente ni de la App**: se aceptaron al registrarse y no son consultables sin entrar. No existe permiso escrito al que apuntar; lo que hay es una decisión consciente del propietario de asumir el riesgo (véase el registro de cambios). 2. Solo la cuenta del propio titular, solo lectura: **la v1 no escribe nada en la cuenta** ni presenta reclamaciones. 3. Sin uso comercial. 4. Parar ante `429`, `403`, captcha o segundo factor; no eludirlos nunca. 5. `bill download` escribe solo en el directorio que indique el usuario y nunca sobrescribe sin `--yes`. 6. Sin herramienta MCP que escriba ni de descarga: las facturas por MCP son de lectura y con el mismo JSON que `--json`. 7. Se asume el riesgo de que la comercializadora ejerza su derecho de exclusión. **Reapertura de las condiciones:** si el propietario llega a leer las condiciones de la App dentro de su cuenta, se anotan aquí con fecha y resultado, y esta fila pasa de «riesgo asumido» a «go condicionado» o a no-go. | 2026-11-30 | **firmado: Albert · 2026-11-30** (riesgo asumido; condición 1 no verificable) |
 
 **Qué pasa si una fuente sale no-go:** esa fuente queda fuera del proyecto (`src/<fuente>` no se
 escribe, su cliente no se registra, el comando devuelve un error honesto de fuente no soportada). Si
@@ -291,3 +292,9 @@ depende de esta puerta.
 - **2026-11-30.** **Firma del propietario:** Datadis go condicionado, i-DE go condicionado, Iberdrola
   Clientes no-go por ahora. Las condiciones 2 de Datadis y 7 de i-DE quedan pendientes y bloquean su
   spike respectivo.
+- **2026-11-30.** **Reversión de Iberdrola Clientes por decisión del propietario: de no-go a go con
+  riesgo asumido.** Motivo textual: «Asumo el riesgo y reabro facturas». Se apoya en el precedente de
+  `vodafone-cli`, que lee las facturas de su operador contra la API privada de la web sin haber leído
+  condiciones tampoco. Queda escrito que **no hay permiso**: hay una decisión con fecha, con nombre y
+  con condiciones (solo lectura, sin uso comercial, parada ante bloqueo, nada de escrituras), que es
+  justo lo que el antecedente no deja por escrito. Facturas vuelve a la v1: SPIKE-03, SRC-04 y CMD-03.
