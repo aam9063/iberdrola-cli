@@ -60,3 +60,24 @@
 **Aprobado con correcciones, aplicadas en el mismo PR.** El hallazgo importante era el único que dolía:
 el contrato se congela antes de ver una respuesta real, y ese campo era la puerta por la que un CUPS
 completo podía colarse con el esquema en verde.
+
+---
+
+## Seguimiento de D-13 (2026-11-30): `territory`
+
+El propietario decidió soportar Ceuta y Melilla. El suministro gana un campo `territory` **obligatorio**
+con dos valores (`peninsula-balears-canarias`, `ceuta-melilla`), porque la Circular 3/2020 define
+exactamente dos tablas de periodos y un reparto con la equivocada es un número plausible y falso.
+
+**Verificación de este añadido:**
+
+- `territory` está en el tipo, en el esquema (`enum` de dos valores, dentro de `required`, en la única
+  definición que usan los dos documentos que la referencian: `#/$defs/supply`) y en el golden.
+- Dos mutaciones nuevas: **sin** `territory` se rechaza (no se infiere del `distributor`) y un territorio
+  inventado (`canarias-only`) se rechaza.
+- `bash scripts/check.sh --strict` verde y `go test ./internal/model` verde.
+
+**Y una nota de procedimiento, porque es un error mío:** el commit de este cambio lo hice sobre `dev` en
+vez de sobre una rama, saltándome el flujo que el propio proyecto exige. Lo detecté al ver que el push
+no salía, lo moví a `ib/model-13-territory` conservando el commit y devolví `dev` a su commit mergeado.
+No se perdió nada, pero el atajo existió y queda escrito.
