@@ -54,6 +54,12 @@ type Supply struct {
 	// Sources lists where this supply has been seen. Producers never leave
 	// it nil; the schema requires at least one source.
 	Sources []string `json:"sources"`
+
+	// Territory decides which clock-hour table the tariff split uses
+	// (ARRANQUE 4.6, D-13): the Circular 3/2020 gives Ceuta and Melilla a
+	// different punta/llano/valle table from the rest of Spain. It is
+	// required, because a split with the wrong table is silently wrong.
+	Territory Territory `json:"territory"`
 }
 
 // PeriodPower is one contracted-power entry for one tariff period.
@@ -63,4 +69,23 @@ type PeriodPower struct {
 	Period string `json:"period"`
 	// KW is the contracted power of the period, exact (P-09).
 	KW PowerKW `json:"kw"`
+}
+
+// Territory is where the supply sits, which decides the punta/llano/valle
+// table (Circular 3/2020 art. 7.3). Only two tables exist, so only two
+// values: anything else would be an invented third.
+type Territory string
+
+const (
+	// TerritoryPeninsula covers the Peninsula, Illes Balears and Canarias:
+	// punta 10-14 and 18-22, llano 8-10, 14-18 and 22-24, valle 0-8.
+	TerritoryPeninsula Territory = "peninsula-balears-canarias"
+	// TerritoryCeutaMelilla covers Ceuta and Melilla: punta 11-15 and 19-23,
+	// llano 8-11, 15-19 and 23-24, valle 0-8. Same table for both cities.
+	TerritoryCeutaMelilla Territory = "ceuta-melilla"
+)
+
+// IsKnown reports whether t is one of the two tables the Circular defines.
+func (t Territory) IsKnown() bool {
+	return t == TerritoryPeninsula || t == TerritoryCeutaMelilla
 }

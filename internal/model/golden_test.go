@@ -137,6 +137,7 @@ func TestGoldenSupplyByteForByte(t *testing.T) {
 			Tariff:            &tariff,
 			ContractedPowerKW: []PeriodPower{{Period: "P1", KW: p1}, {Period: "P2", KW: p2}},
 			Sources:           []string{"datadis"},
+			Territory:         TerritoryPeninsula,
 		},
 	}
 	assertGoldenPayload(t, "supply.golden.json", want, new(supplyView))

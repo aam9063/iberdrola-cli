@@ -76,6 +76,23 @@ func TestSchemasRejectContractViolations(t *testing.T) {
 		mutation func(doc map[string]any)
 	}{
 		{
+			// D-13: the territory decides which punta/llano/valle table the
+			// split uses, so a payload without it is a payload whose periods
+			// nobody can compute. Required, not inferred.
+			name:   "territory is required, not inferred",
+			golden: "supply.schema.json",
+			mutation: func(doc map[string]any) {
+				delete(doc["supply"].(map[string]any), "territory")
+			},
+		},
+		{
+			name:   "an invented territory is rejected",
+			golden: "supply.schema.json",
+			mutation: func(doc map[string]any) {
+				doc["supply"].(map[string]any)["territory"] = "canarias-only"
+			},
+		},
+		{
 			// The masked field is the one place a full CUPS could hide behind a
 			// producer bug: the schema pins the mask shape, so a 26-character
 			// code cannot pass as masked (P-07).
