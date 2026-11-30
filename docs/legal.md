@@ -298,3 +298,23 @@ depende de esta puerta.
   condiciones tampoco. Queda escrito que **no hay permiso**: hay una decisión con fecha, con nombre y
   con condiciones (solo lectura, sin uso comercial, parada ante bloqueo, nada de escrituras), que es
   justo lo que el antecedente no deja por escrito. Facturas vuelve a la v1: SPIKE-03, SRC-04 y CMD-03.
+
+## 8. Cuenta de verificación (titular voluntario)
+
+El propietario del repositorio no tiene suministro con estas empresas, así que la verificación contra
+la fuente real se hace con la cuenta de un **titular voluntario** (ADR 0002). Sin la línea de abajo
+rellenada, **H-04, los tres spikes y `make live` siguen bloqueados**.
+
+Reglas, que no son negociables:
+
+- Las credenciales no salen de la máquina del titular. No se piden por chat, correo ni fichero.
+- La captura la ejecuta el titular en su equipo, o el desarrollador sentado delante de ella y con el
+  titular presente.
+- Lo que viaja al repositorio son capturas pasadas por `scripts/scrub-fixtures.sh` y aceptadas por el
+  escaneo de `scripts/check.sh`. Nunca la cuenta, nunca el token, nunca un CUPS sin enmascarar.
+- El consentimiento se puede revocar en cualquier momento: se dejan de usar las capturas y se borran
+  los fixtures que dependían de esa cuenta.
+
+| Titular voluntario | Qué autoriza | Fecha | Firma |
+|---|---|---|---|
+| *(pendiente)* | *(pendiente: Datadis / i-DE / Iberdrola Clientes, y si autoriza capturas de `make live`)* | | |
