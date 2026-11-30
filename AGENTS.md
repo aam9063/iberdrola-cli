@@ -92,7 +92,7 @@ Vive en `docs/feature-map.md`. Te dice dónde está cada funcionalidad y cómo l
 - Herramienta MCP equivalente: <nombre>
 - Vista de la TUI y tecla: <`2` Consumo, `←`/`→`...>
 - Código: internal/app/<archivo>, internal/source/<fuente>/<archivo>, internal/cli/<archivo>
-- Fuente y endpoints: <Datadis o i-DE y rutas, según docs/fuentes.md>
+- Fuente y endpoints: <Datadis, i-DE o Clientes y rutas, según docs/fuentes.md>
 - Esquema: schemas/<nombre>.schema.json
 - Trampas conocidas: <retraso de Datadis, cambios de hora, perfil Avanzado...>
 ```
@@ -238,8 +238,8 @@ Evals en `evals/skills/`.
 
 ### Reglas duras
 
-- Solo lectura frente a Datadis e i-DE. Ningún comando ni herramienta cambia nada en la cuenta.
-- **Iberdrola Clientes está fuera de la v1** (`docs/legal.md`: no-go por ahora). No crees `internal/source/clientes`, `testdata/clientes/`, comandos `bill`, herramientas MCP de facturas ni vista de facturas. Solo se reabre si el propietario firma una fila nueva y lo ordena (D-11).
+- Solo lectura frente a Datadis, i-DE e Iberdrola Clientes. Ningún comando ni herramienta cambia nada en la cuenta.
+- **Iberdrola Clientes entra con riesgo asumido** (`docs/legal.md`, fila firmada el 2026-11-30): sus condiciones de uso no están publicadas, así que no hay permiso escrito. Lo que el propietario firmó es la decisión consciente de asumirlo, no una autorización de la empresa. Consecuencias que no se relajan: solo la cuenta del titular, solo lectura, sin uso comercial, parada ante `429`/`403`/captcha, y **ninguna herramienta MCP de facturas que escriba** (S5 de §6.6).
 - Ninguna fuente se toca sin su fila firmada en `docs/legal.md`, y se cumplen las condiciones escritas en esa fila (solo la cuenta del titular, sin uso comercial, parar ante 403/429/captcha, no tocar `/consumidores/inicio.html/` de i-DE).
 - Credenciales solo en el llavero. Nunca en config, logs, errores, fixtures, informes ni MCP. El login solo existe en la CLI interactiva.
 - Los datos personales no salen de la máquina salvo hacia la propia fuente y los sinks del usuario. CUPS enmascarado por defecto. Los avisos no llevan CUPS, dirección ni titular.

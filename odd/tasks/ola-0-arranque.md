@@ -64,3 +64,10 @@ orden de los commits de la ola; el detalle técnico de cada decisión vive en `d
   entero y solo hay que acertar el recuento, no el reparto; (b) el art. 7.3 excluye los festivos "que
   no tienen fecha fija", lo que deja el Viernes Santo en ambigüedad (D-12) y no se implementa hasta
   que se decida. También queda abierto dónde vive Ceuta y Melilla (D-13).
+- **L8.** El propietario revierte Iberdrola Clientes: «Asumo el riesgo y reabro facturas» (2026-11-30).
+  La fila pasa de no-go a **go con riesgo asumido**, escrito como decisión y no como permiso: las
+  condiciones de la App no están publicadas, así que nadie puede autorizar; lo que hay es una decisión
+  con fecha, nombre y condiciones (solo lectura, sin reclamaciones, sin uso comercial, parada ante
+  bloqueo). Se apoya en el precedente de `vodafone-cli`, que lee las facturas de su operador contra la
+  API privada de la web. Consecuencia: la v1 cubre las tres fuentes, y SPIKE-03, SRC-04, CMD-03 y
+  TUI-05 salen de «reservado». El propietario autoriza además la Ola 1 según §16.
