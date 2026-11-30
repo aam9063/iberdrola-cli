@@ -1,0 +1,21 @@
+# GitGuardian scan configuration (ggshield, pre-commit and the GitHub App).
+#
+# Why this file exists: `internal/auth` tests carry *synthetic* secrets on
+# purpose. Proving that redaction works requires values that look like the real
+# thing — a token with entropy, a JWT with three segments, a cookie header — so
+# any secret scanner will flag them, correctly, as "secret-shaped". The
+# alternative (low-entropy placeholders) would weaken the security tests to
+# keep a scanner quiet, which is the wrong trade.
+#
+# The exclusion is deliberately narrow. It covers ONE directory's tests, and
+# never covers production code, `testdata/` fixtures or documentation:
+#   - a real credential must never be written there (AGENTS.md, "Reglas duras");
+#   - the values are invented and are never valid against any source.
+#
+# A path exclusion in this file is honoured by ggshield. The GitHub App applies
+# the path exclusions configured in the GitGuardian dashboard, so the same path
+# must also be excluded there, or the check keeps failing on new commits.
+version: 2
+secret:
+  ignored_paths:
+    - "internal/auth/*_test.go"
