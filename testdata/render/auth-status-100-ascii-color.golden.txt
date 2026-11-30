@@ -1,0 +1,8 @@
+[1;36mCredenciales - llavero del sistema[0m
+
+Datadis   si          contrasena  28 nov, 17:40  no
+i-DE      si          sesion      20 nov, 09:15  no
+Clientes  si          sesion      10 nov, 13:22  si
+
+[90mEl valor de cada credencial nunca se muestra (ni un prefijo).[0m
+[90mProyecto independiente, no afiliado a Iberdrola, i-DE ni Datadis[0m
