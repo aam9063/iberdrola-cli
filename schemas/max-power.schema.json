@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aam9063.github.io/iberdrola-cli/schemas/max-power.schema.json",
+  "title": "iberdrola max-power payload (docs/ARRANQUE.md 4.3, 6.1)",
+  "description": "Maximum demand per tariff period over the consulted scope. contracted_kw and ratio are figures for comparison (P-10): never a recommendation about the contracted power.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "meta", "warnings", "supply", "year", "maxima"],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Version of the published output contract; owned by the output envelope. A bump is its own PR (P-11)."
+    },
+    "meta": { "$ref": "#/$defs/meta" },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Non-fatal notices of the run, in the order raised."
+    },
+    "supply": { "$ref": "#/$defs/supply_ref" },
+    "year": {
+      "type": "integer",
+      "description": "Year the maxima were read for."
+    },
+    "maxima": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/maximum" },
+      "description": "One entry per month and period with a maximum reported by the source (ARRANQUE 4.3)."
+    }
+  },
+  "$defs": {
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+      "description": "Exact decimal as a JSON string with three decimals (P-09)."
+    },
+    "date_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 instant with the offset of the source (Europe/Madrid)."
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "fetched_at", "data_through", "stale", "not_affiliated"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["datadis", "ide", "clientes"],
+          "description": "Source the payload was read from this run."
+        },
+        "fetched_at": { "$ref": "#/$defs/date_time" },
+        "data_through": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "Last instant the source confirmed data complete for; null when the source did not say (never invented, P-08)."
+        },
+        "stale": {
+          "type": "boolean",
+          "description": "True when data_through may no longer reflect reality."
+        },
+        "not_affiliated": {
+          "const": true,
+          "description": "Always true: the project is independent, not affiliated with Iberdrola, i-DE or Datadis (ARRANQUE 2.6)."
+        }
+      }
+    },
+    "supply_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alias", "cups_masked"],
+      "properties": {
+        "alias": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Local name the user gave the supply."
+        },
+        "cups_masked": {
+          "type": "string",
+          "minLength": 7,
+          "description": "Masked CUPS; the full code never appears in a max-power payload."
+        }
+      }
+    },
+    "maximum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["period", "timestamp", "kw", "contracted_kw", "ratio"],
+      "properties": {
+        "period": {
+          "type": "string",
+          "pattern": "^P[1-9][0-9]*$",
+          "description": "Tariff period (P1, P2...)."
+        },
+        "timestamp": {
+          "$ref": "#/$defs/date_time",
+          "description": "Instant of the maximum demand."
+        },
+        "kw": {
+          "$ref": "#/$defs/decimal",
+          "description": "Maximum demand recorded in the period for the month, exactly as the source reported it."
+        },
+        "contracted_kw": {
+          "type": ["string", "null"],
+          "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+          "description": "Contracted power of the same period; null when the source did not say."
+        },
+        "ratio": {
+          "type": ["string", "null"],
+          "pattern": "^-?[0-9]+\\.[0-9]{3}$",
+          "description": "kw / contracted_kw rounded to three decimals; a figure for comparison (P-10), never a recommendation. Null when contracted_kw is null. Above 1.00 the demand exceeded the contracted power of the period."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["contracted_kw"], "properties": { "contracted_kw": { "type": "null" } } },
+          "then": { "properties": { "ratio": { "type": "null" } } }
+        },
+        {
+          "if": { "required": ["contracted_kw"], "properties": { "contracted_kw": { "type": "string" } } },
+          "then": { "properties": { "ratio": { "type": "string" } } }
+        }
+      ]
+    }
+  }
+}
