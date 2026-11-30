@@ -27,7 +27,7 @@ orden de los commits de la ola; el detalle técnico de cada decisión vive en `d
 | H-01 | S4, S5 | inline | hecho | `de8bc5e` — `docs/adr/0001-workflow.md`, este documento |
 | H-02 | S1, S2, S3, S6 | inline | hecho | `fb8049b` — `docs/ARRANQUE.md`, `LICENSE`, `README.md`, `.gitattributes`; protección activa en `main` y `dev` |
 | H-03 | S4 | inline + explorador de solo lectura | **hecho y firmado**: Datadis go condicionado, i-DE go condicionado, Iberdrola Clientes no-go | `docs/legal.md` |
-| H-04 | S4 | humano | abierto por la firma; solo Datadis e i-DE (Clientes fuera de la v1) | — |
+| H-04 | S4 | humano (titular voluntario) | **bloqueado**: falta el consentimiento en `docs/legal.md` §8 (ADR 0002); el propietario no tiene suministro | — |
 | H-05 | S4 | humano | sin bloqueo legal: el banner no depende de la puerta | — |
 | SPIKE-01, SPIKE-02 | S4 | humano | bloqueado por las condiciones 2 de Datadis y 7 de i-DE, que exigen entrar en las cuentas | — |
 | SPIKE-03 | S4 | humano | **reservado**: no se ejecuta salvo que se reabra Iberdrola Clientes (D-11) | — |
@@ -71,3 +71,11 @@ orden de los commits de la ola; el detalle técnico de cada decisión vive en `d
   bloqueo). Se apoya en el precedente de `vodafone-cli`, que lee las facturas de su operador contra la
   API privada de la web. Consecuencia: la v1 cubre las tres fuentes, y SPIKE-03, SRC-04, CMD-03 y
   TUI-05 salen de «reservado». El propietario autoriza además la Ola 1 según §16.
+
+- **L9.** El propietario aclara que **ya no es cliente de Iberdrola** y que quiere la CLI igualmente para
+  quien sí lo sea. Eso invalida H-04 y los tres spikes tal como estaban escritos, porque no son
+  investigación de escritorio: son captura de respuestas reales. Decisión: la verificación se hace con
+  la cuenta de un **titular voluntario** con consentimiento escrito (ADR 0002), con las credenciales
+  sin salir de su máquina y con capturas anonimizadas. P-13 no se rebaja: cambia de quién es la cuenta.
+  Hasta que exista esa línea en `docs/legal.md` §8, H-04, SPIKE-01/02/03 y `make live` siguen
+  bloqueados.

@@ -12,7 +12,7 @@ Versión 0.1 · 28 de noviembre de 2026 · Estado: diseño. Ningún código de e
 
 ## 0. Cómo usar este documento
 
-1. Haz la Ola 0 (sección 14): harness, repo con `main` y `dev`, puerta legal (H-03), cuentas (H-04) y los spikes. Los cuatro spikes están activos: SPIKE-03 (Iberdrola Clientes) entra con riesgo asumido, no con permiso escrito.
+1. Haz la Ola 0 (sección 14): harness, repo con `main` y `dev`, puerta legal (H-03), cuentas (H-04) y los spikes. Los cuatro spikes están activos: SPIKE-03 (Iberdrola Clientes) entra con riesgo asumido, no con permiso escrito. H-04 y los spikes los ejecuta un **titular voluntario**: el propietario no tiene suministro con estas empresas (ADR 0002, `docs/legal.md` §8).
 2. Si H-03 sale **no-go** para una fuente, esa fuente queda fuera. Si sale no-go para todas, el proyecto se detiene. Solo se toca una fuente cuya fila de `docs/legal.md` lleve tu firma.
 3. Crea el repo `aam9063/iberdrola-cli` con `main` como rama por defecto (decisión del 2026-11-30; ver `docs/adr/0001-workflow.md`, que sustituye a la versión anterior de este punto). Copia este archivo como `docs/ARRANQUE.md` y el `AGENTS.md` que lo acompaña a la raíz, con `README.md` en inglés y `LICENSE` MIT. **No** se crea `CLAUDE.md`: el harness es Pi.
 4. Abre gentle-shell en la carpeta del repo y pega el prompt de la sección 16.
@@ -545,7 +545,7 @@ Prefijos: H, SPIKE, OPS, CORE, ARCH, AUTH, SRC, MODEL, TAR, CMD, MCP, TUI, WATCH
 | H-01 | Instalar y comprobar gentle-ai y gentle-shell (`gentle-ai doctor`, `review mode status`) | | `docs/adr/0001-workflow.md` con versiones y avisos, como el ADR 0002 de trafico-cli |
 | H-02 | Crear el repo con `main` (por defecto) y `dev`; reglas de protección | | Reglas activas y anotadas en el ADR |
 | H-03 | **Puerta legal:** hacer tus dos comprobaciones (condiciones de la API de Datadis en tu área privada; condiciones aceptadas al registrarte en i-DE) y anotar fecha y resultado. Las tres filas están firmadas: Datadis go condicionado, i-DE go condicionado, Iberdrola Clientes go con riesgo asumido | | `docs/legal.md` con decisión por fuente y tu firma. Sin firma en una fila, esa fuente no se toca |
-| H-04 | Cuentas: registro en Datadis y perfil Avanzado en i-DE (exige copia del DNI o NIE) | H-03 | Las dos funcionan en la web (o anotado cuál no) |
+| H-04 | Cuentas: registro en Datadis y perfil Avanzado en i-DE (exige copia del DNI o NIE). **El propietario no tiene suministro con estas empresas**: las ejecuta un titular voluntario con consentimiento registrado en `docs/legal.md` §8 (ADR 0002) | H-03 | Las dos funcionan en la web (o anotado cuál no) y el consentimiento está firmado |
 | H-05 | Imagen original para el banner de la TUI (dibujo propio o con licencia libre, sin logo ni colores de Iberdrola) | | `assets/banner/banner.png` y su licencia anotada en el README |
 | SPIKE-01 | Datadis: documentación oficial, login, token y caducidad, endpoints, retraso real de datos, límites; capturar respuestas | H-03, H-04 | `docs/fuentes.md#datadis`, `testdata/datadis/` anonimizado |
 | SPIKE-02 | i-DE: login, sesión, contratos, consumo, potencias, lectura instantánea (tiempo de respuesta real), estado ICP; captcha o doble factor | H-03, H-04 | `docs/fuentes.md#ide`, `testdata/ide/` anonimizado |
