@@ -28,7 +28,7 @@ cumplir dentro de sus cuentas; ninguna tarea de esta ola toca las fuentes, así 
 | OPS-01 | S1, S3, S7, S8, S9 | inline + worker | hecho | `b485565` (rama `ib/ops-01-skeleton`) |
 | CORE-01 | S1, S2 | worker + coordinador | hecho | `internal/output`, `internal/cli`, `testdata/render/` (rama `ib/core-01-output`) |
 | CORE-02 | S1, S2 | worker + coordinador | hecho | `internal/config`, `docs/adr/0003-config-xdg.md` (rama `ib/core-02-config`) |
-| ARCH-01 | S1, S3 | — | pendiente tras OPS-01 | — |
+| ARCH-01 | S1, S3 | worker + coordinador | hecho | `internal/arch`, `testdata/arch/` (rama `ib/arch-01-restrictions`) |
 | OPS-02 | S1, S8 | — | pendiente | — |
 | AUTH-01 | S1, S2 | — | pendiente (riesgo alto: verificador independiente) | — |
 
@@ -121,3 +121,20 @@ comparten.
 **Deuda con dueño:** `fsync` del directorio tras el `rename` (durabilidad ante corte de energía) cuando
 algo escriba de verdad; sinks y umbrales NO están modelados porque nadie los consume hasta WATCH-01, y
 así está escrito en el ADR 0003.
+
+### Resultado de ARCH-01 (2026-11-30)
+
+La tabla de §5.1 deja de ser una intención: `internal/arch` la convierte en tests que rompen el CI, con
+`go/parser` y sin dependencias nuevas. Ocho reglas —HTTP solo en `source`, la puerta de `internal/app`,
+TUI sin CLI, pureza de `model`/`tariff`, llavero solo en `auth`, stdout solo desde `output`, anti-float
+y la arista permitida `config → output`— y, por cada una, un árbol de fixtures con el ejemplo malo que
+prueba que muerde.
+
+Review en `odd/reviews/ARCH-01.md`: **aprobado con correcciones, aplicadas**. Las tres importantes eran
+reales: un `import . "os"` esquivaba la regla de stdout por completo, las lecturas del stream
+(`os.Stdout.Stat()`) se rechazaban como si fueran escrituras, y la regla de la TUI comparaba el import
+exacto, así que un subpaquete de `internal/cli` se colaba.
+
+**Decisión pendiente del propietario:** prohibir `log`/`log/slog` fuera de `internal/output`. Hoy
+`log.Println` en cualquier paquete no produce hallazgo (§5.1 no lo nombra). Declarado en el README y en
+el informe; no se tapa por iniciativa del revisor.
