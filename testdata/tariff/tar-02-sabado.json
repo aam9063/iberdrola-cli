@@ -1,0 +1,14 @@
+{
+  "id": "TAR-02",
+  "description": "Sábado: todas las horas son valle, incluidas las de la madrugada y la tarde.",
+  "date": "2026-11-21",
+  "weekday": "saturday",
+  "territory": "peninsula",
+  "timezone": "Europe/Madrid",
+  "hours_in_day": 24,
+  "kwh_every_hour": "1.000",
+  "expected": {
+    "hours": {"punta": 0, "llano": 0, "valle": 24},
+    "kwh": {"punta": "0.000", "llano": "0.000", "valle": "24.000", "total": "24.000"}
+  }
+}

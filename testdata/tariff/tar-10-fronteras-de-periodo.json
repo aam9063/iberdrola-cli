@@ -1,0 +1,25 @@
+{
+  "id": "TAR-10",
+  "description": "Miércoles laborable con consumo solo en horas de frontera: comprueba si cada hora cae en un lado o en el otro del corte (10:00, 14:00, 18:00 y 22:00).",
+  "date": "2026-11-18",
+  "weekday": "wednesday",
+  "territory": "peninsula",
+  "timezone": "Europe/Madrid",
+  "hours_in_day": 24,
+  "hours": {
+    "08:00": "1.000",
+    "09:00": "1.000",
+    "10:00": "2.000",
+    "14:00": "2.000",
+    "17:00": "1.000",
+    "18:00": "3.000",
+    "21:00": "1.000",
+    "22:00": "2.000",
+    "23:00": "1.000"
+  },
+  "expected": {
+    "hours": {"punta": 2, "llano": 7, "valle": 0},
+    "kwh": {"punta": "5.000", "llano": "9.000", "valle": "0.000", "total": "14.000"}
+  },
+  "note": "punta: 10:00 (2.000) y 18:00 (3.000). llano: 08:00, 09:00, 14:00, 17:00, 21:00, 22:00 y 23:00 (1+1+2+1+1+2+1). Las horas sin dato no suman nada y no son cero (P-04)."
+}

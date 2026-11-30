@@ -1,0 +1,14 @@
+{
+  "id": "TAR-03",
+  "description": "Domingo: todas las horas son valle.",
+  "date": "2026-11-22",
+  "weekday": "sunday",
+  "territory": "peninsula",
+  "timezone": "Europe/Madrid",
+  "hours_in_day": 24,
+  "kwh_every_hour": "1.000",
+  "expected": {
+    "hours": {"punta": 0, "llano": 0, "valle": 24},
+    "kwh": {"punta": "0.000", "llano": "0.000", "valle": "24.000", "total": "24.000"}
+  }
+}

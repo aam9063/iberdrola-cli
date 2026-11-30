@@ -1,0 +1,14 @@
+{
+  "id": "TAR-07",
+  "description": "24 de diciembre: NO es festivo nacional ni aparece en la Circular 3/2020, así que es laborable y mantiene el reparto normal.",
+  "date": "2026-12-24",
+  "weekday": "thursday",
+  "territory": "peninsula",
+  "timezone": "Europe/Madrid",
+  "hours_in_day": 24,
+  "kwh_every_hour": "1.000",
+  "expected": {
+    "hours": {"punta": 8, "llano": 8, "valle": 8},
+    "kwh": {"punta": "8.000", "llano": "8.000", "valle": "8.000", "total": "24.000"}
+  }
+}
