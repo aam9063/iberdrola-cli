@@ -30,9 +30,14 @@ queda o se retira con la explicación escrita.
 - `kwh_every_hour` es un atajo para el consumo plano del día; `hours` es un mapa `"HH:MM"` → kWh para
   los casos con horas concretas. Un caso usa una forma u otra, nunca las dos.
 - Los kWh son **cadenas decimales**, nunca números en coma flotante (P-09).
-- `territory` es `peninsula` o `ceuta-melilla`. Hoy todos los casos son de península: Ceuta y Melilla
-  está pendiente de decisión (D-13 en `docs/tarifas.md`).
+- `territory` es `peninsula` (atajo de `peninsula-balears-canarias`, tabla propia de Península, Balears
+  y Canarias) o `ceuta-melilla`. Los casos TAR-13 y TAR-14 son de Ceuta/Melilla (D-13, cerrada el
+  2026-11-30 en `docs/tarifas.md`).
 - `hours_in_day` son 24 salvo en los días de cambio de hora: 23 (`TAR-08`) y 25 (`TAR-09`). Esos dos
-  casos **no enumeran horas** a propósito: los instantes los aporta el parser en MODEL-01 y se
-  completarán en TAR-01.
+  casos **no enumeran horas** ni consumo a propósito: el test de referencia deriva los instantes
+  reales de la fecha y de `hours_in_day` con el calendario Europe/Madrid real (la base tz que usa el
+  propio paquete), y el consumo plano es 1.000 kWh por hora. Los expectados **están a mano** (23 y
+  25), que es lo que fija el caso; los instantes no se inventan offset alguno.
+- Los cuatro casos añadidos en TAR-01 (TAR-11 a TAR-14) vienen de las decisiones D-12 (Viernes Santo
+  y festivo trasladado **no** son valle) y D-13 (tabla propia de Ceuta/Melilla).
 - Las horas que no aparecen en el mapa no son cero: son horas sin dato (`missing`, P-04) y no suman.

@@ -1,0 +1,15 @@
+{
+  "id": "TAR-11",
+  "description": "Viernes Santo 2026, festivo laboral nacional de fecha movil: por D-12 la exclusion del articulo 7.3 (los que no tienen fecha fija) se aplica literal y NO es valle; es laborable con reparto normal.",
+  "date": "2026-04-03",
+  "weekday": "friday",
+  "territory": "peninsula",
+  "timezone": "Europe/Madrid",
+  "hours_in_day": 24,
+  "kwh_every_hour": "1.000",
+  "expected": {
+    "hours": {"punta": 8, "llano": 8, "valle": 8},
+    "kwh": {"punta": "8.000", "llano": "8.000", "valle": "8.000", "total": "24.000"}
+  },
+  "note": "D-12 (docs/tarifas.md 6): solo cuentan los festivos nacionales de fecha fija; el 3 de abril de 2026 es Viernes Santo y el calco erroneo 'toda fiesta nacional es valle' daria a este dia 0 de punta, que es falso."
+}

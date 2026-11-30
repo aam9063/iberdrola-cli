@@ -1,8 +1,8 @@
 # Periodos horarios de la tarifa 2.0TD (SPIKE-04)
 
-> **Estado: borrador para la revisión del propietario.** Los diez casos de referencia están en
-> `testdata/tariff/`. Este documento es la regla; `internal/tariff` la implementará en TAR-01. Nada de
-> lo que hay aquí se ha ejecutado: no hay código todavía.
+> **Estado: implementado en TAR-01, pendiente de la revisión del propietario.** Los casos de
+> referencia están en `testdata/tariff/`. Este documento es la regla; `internal/tariff` la
+> implementa tal como está aquí (ver Tareas TAR-01 en `docs/ARRANQUE.md` §12).
 
 ## 1. La regla vigente
 
@@ -78,8 +78,10 @@ el recuento, no la asignación. Los casos `TAR-08` y `TAR-09` fijan exactamente 
 
 Lo que queda abierto y es cosa del parser, no de `internal/tariff`: representar los instantes de esos
 dos días (offsets `+01:00`/`+02:00`, hora repetida) es responsabilidad de `internal/model` (MODEL-01).
-Los casos de referencia no enumeran horas en esos dos días justo para no inventar offsets; se
-completarán en TAR-01 con los instantes reales del parser.
+Los casos de referencia no enumeran horas en esos dos días justo para no inventar offsets: el test
+de referencia de TAR-01 deriva cada instante de la fecha y del recuento (`hours_in_day`) con el
+calendario Europe/Madrid real, la misma base tz que carga el propio paquete; los ficheros quedan sin
+tocar y sus expectativas escritas a mano (23 y 25) siguen mandando.
 
 ## 4. Lo que rompe un reparto ingenuo
 
@@ -112,23 +114,43 @@ para que pase un test** (regla dura de `AGENTS.md`).
 | `TAR-07` | jue 2026-12-24 | Nochebuena **no** es festivo: laborable | 8.000 / 8.000 / 8.000 |
 | `TAR-08` | dom 2026-03-29 | Día de 23 horas | 0 / 0 / 23.000 |
 | `TAR-09` | dom 2026-10-25 | Día de 25 horas | 0 / 0 / 25.000 |
-| `TAR-10` | mié 2026-11-18 | Fronteras 10:00, 14:00, 18:00, 22:00 | 5.000 / 9.000 / 0.000 |
+| `TAR-10` | mié 2026-11-18 | Fronteras 10:00, 14:00, 18:00, 22:00 | 6.000 / 8.000 / 0.000 |
+| `TAR-11` | vie 2026-04-03 | Viernes Santo: festivo nacional de fecha móvil, NO valle (D-12) | 8.000 / 8.000 / 8.000 |
+| `TAR-12` | lun 2026-12-07 | Festivo trasladado (sustituye al 6 de diciembre, domingo), NO valle (D-12) | 8.000 / 8.000 / 8.000 |
+| `TAR-13` | mié 2026-11-18 | Ceuta/Melilla laborable plano: la otra tabla reparte también 8/8/8 (D-13) | 8.000 / 8.000 / 8.000 |
+| `TAR-14` | mié 2026-11-18 | Ceuta/Melilla en horas de frontera: distingue la tabla ceutí de la peninsular (D-13) | 7.000 / 8.000 / 1.000 |
 
 El cálculo de `TAR-01` es el que cualquiera puede repetir a mano: punta 10–14 (4 h) + 18–22 (4 h); llano
 8–10 (2 h) + 14–18 (4 h) + 22–24 (2 h); valle 0–8 (8 h). Con 1 kWh en cada hora: 8 / 8 / 8.
 
 El de `TAR-10` es el que caza los errores de borde: 10:00 es punta (empieza el tramo), 14:00 es llano
-(termina la punta), 18:00 es punta y 22:00 es llano. Punta 2.000 + 3.000 = 5.000; llano
-1.000 + 1.000 + 2.000 + 1.000 + 1.000 + 2.000 + 1.000 = 9.000.
+(termina la punta), 18:00 es punta, 21:00 es punta —la banda es 18:00-22:00— y 22:00 es llano.
+Punta 2.000 + 3.000 + 1.000 = 6.000; llano 1.000 + 1.000 + 2.000 + 1.000 + 2.000 + 1.000 = 8.000.
+
+**Fe de erratas (2026-11-30).** La primera versión de este caso contaba 21:00 como llano y esperaba
+5.000 / 9.000. Era un error de aritmética manual, no de lectura: el art. 7.3 es inequívoco, la
+implementación de `internal/tariff` lo calculaba bien y fue ella la que destapó el error. Se corrigió la
+expectativa del caso y estas dos frases; **las horas de consumo del caso no se han tocado**, y la regla
+de no editar un caso para que pase un test sigue intacta: aquí no se ha cambiado el caso para que pase,
+se ha cambiado porque estaba mal, con la fecha y el motivo escritos.
 
 ## 6. Decisiones abiertas
 
 - **D-12 · CERRADA el 2026-11-30: lectura literal.** El Viernes Santo y cualquier festivo nacional de
   fecha móvil **no son valle**: la exclusión del artículo 7.3 («los que no tienen fecha fija») se aplica
   tal cual, y esos días son laborables a efectos tarifarios, con reparto normal de punta, llano y valle.
-  Consecuencia práctica: solo cuentan los festivos nacionales de **fecha fija** —1 de enero, 6 de enero,
-  1 de mayo, 15 de agosto, 12 de octubre, 1 de noviembre, 6 y 8 de diciembre y 25 de diciembre—, más el
-  6 de enero que el artículo nombra expresamente. Los trasladados (como el 7 de diciembre de 2026, que
+  Consecuencia práctica: solo cuentan los festivos nacionales de **fecha fija** —1 de enero, 6 de enero, 1 de mayo, 15 de
+  agosto, 12 de octubre, 1 de noviembre, 6 y 8 de diciembre y 25 de diciembre—, y el 6 de enero lo nombra
+  además el artículo por su cuenta.
+
+  **Por qué la tabla fija basta, aunque la norma excluya «los sustituibles».** Un festivo nacional de
+  fecha fija solo se puede sustituir cuando cae en domingo (art. 37.2 del Estatuto de los Trabajadores:
+  se traslada el descanso, no se trabaja el domingo). Y el domingo ya es valle por la regla general. Es
+  decir: en los años en que el 1 de noviembre o el 6 de diciembre son sustituibles caen en domingo y
+  valle es lo mismo con tabla o sin ella; en los años en que caen en lunes no son sustituibles y siguen
+  siendo festivo, luego valle. **Incluirlos en la tabla fija da el mismo resultado que consultar el
+  calendario de cada año**, sin mantener una tabla por año ni fallar en un año sin datos. Se deja escrito
+  aquí porque es el punto donde la letra de la norma y el resultado práctico parecen separarse. Los trasladados (como el 7 de diciembre de 2026, que
   sustituye al 6, domingo) tampoco son valle: son «sustituibles» y la exclusión los alcanza igual.
 - **D-13 · CERRADA el 2026-11-30: se soportan Ceuta y Melilla.** El suministro gana un campo
   `territory` obligatorio con dos valores, `peninsula-balears-canarias` y `ceuta-melilla`, porque la
@@ -141,6 +163,6 @@ El de `TAR-10` es el que caza los errores de borde: 10:00 es punta (empieza el t
 - Las citas y las tablas de este documento salen del texto consolidado del BOE citado en §1 y §2,
   leído el 2026-11-30 por un explorador de solo lectura; el propietario debe revisarlo como criterio de
   aceptación de SPIKE-04.
-- Los diez casos de `testdata/tariff/` están calculados a mano a partir de esa regla, no generados por
+- Los casos de `testdata/tariff/` están calculados a mano a partir de esa regla, no generados por
   código: ese es su valor. Si un caso y el código discrepan, el que se revisa es el código.
 - Ningún test de este spike toca la red ni usa credenciales.
