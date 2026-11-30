@@ -1,9 +1,11 @@
 # Puerta legal (H-03)
 
-> **ESTADO: ABIERTA. Sin firmar. Esta página no autoriza nada todavía.**
-> Mientras la tabla de decisión del final esté vacía, **no se escribe ni una línea de código de
-> acceso a ninguna de las tres fuentes** (`AGENTS.md`, "Cuándo parar y preguntar"; `ARRANQUE.md` §0).
-> Lo que sigue son hechos observados y preguntas abiertas, no un dictamen jurídico.
+> **ESTADO: DECIDIDA, PENDIENTE DE TU FIRMA (2026-11-30).**
+> Las tres decisiones de la sección 5 están rellenas y razonadas con texto leído en origen. La única
+> casilla vacía es la columna "Firma": la firma el propietario del repositorio (sección 1) y un agente
+> no puede firmar por él. Hasta que figure su firma, **no se escribe código de acceso a ninguna fuente**
+> (`AGENTS.md`, "Cuándo parar y preguntar"; `ARRANQUE.md` §0).
+> Lo que sigue son hechos observados y una propuesta de decisión, no un dictamen jurídico.
 
 ## 1. Qué decide esta puerta
 
@@ -23,154 +25,206 @@ La puerta responde, **fuente por fuente**, a tres preguntas:
 La decisión la firma el propietario del repositorio. Un agente puede investigar, citar y proponer;
 no puede cerrar esta puerta.
 
-## 2. Método y límites de esta investigación (leer antes que las citas)
+## 2. Método y alcance de esta revisión
 
-**Hecho observado el 2026-11-30:** los tres dominios oficiales rechazan la descarga directa desde
-este entorno:
+**Hecho observado el 2026-11-30.** Desde el entorno de los agentes los tres dominios rechazaban la
+descarga (HTTP 403 en `datadis.es` e `iberdrola.es`, 503 en `i-de.es`). La versión anterior de este
+documento dependía por eso de citas de segunda mano, indexadas por un buscador.
 
-| URL intentada | Resultado |
-|---|---|
-| `https://datadis.es/aviso-legal` | HTTP 403 Forbidden (sin snapshot en `web.archive.org`) |
-| `https://datadis.es/legal-notice` | HTTP 403 Forbidden |
-| `https://www.i-de.es/pwbotfr/home/avisoLegal` | HTTP 503 Service Unavailable |
-| `https://www.i-de.es/consumidores/web/guest/aviso-legal` | HTTP 503 Service Unavailable |
-| `https://www.iberdrola.es/aviso-legal` | HTTP 403 Forbidden |
+Esta versión sustituye todas esas citas. Se abrieron las páginas en el navegador Chrome del propietario
+(un navegador normal no recibe esos errores) y se leyó el texto vigente. Cada cita lleva su URL y la
+sección donde está. Se marca como **[leído en origen]** lo que se vio en la página oficial el
+2026-11-30 y como **[no verificable]** lo que sigue fuera de alcance.
 
-Por eso **las citas de la sección 3 son de segunda mano**: provienen de copias indexadas de esas
-mismas URL oficiales, recuperadas por un proveedor de búsqueda. Cada cita se marca
-`[índice, sin verificar en origen]`. Sirven para saber **qué hay que buscar**, no como prueba
-documental.
+**Fuera de alcance, y por qué:**
 
-Consecuencia práctica: **la puerta no se puede cerrar desde este entorno**. Para cerrarla hace falta
-una de estas dos cosas, y ninguna la puede hacer un agente por su cuenta:
+- **Documentación y condiciones de la API de Datadis.** La URL oficial (`https://datadis.es/private-api`)
+  redirige a la pantalla de inicio de sesión. Un agente no inicia sesión con credenciales del
+  propietario. Queda como condición de la firma (sección 5).
+- **Condiciones de la App Iberdrola Clientes.** Se aceptan dentro de la app al registrarse; no se
+  encontraron publicadas en abierto.
+- **Condiciones que i-DE muestre dentro de su Área Clientes** tras iniciar sesión.
 
-- que el propietario abra las cinco URL en un navegador normal (un navegador no recibe 403), pegue
-  el texto en `docs/legal.md`, o
-- habilitar un proveedor de captura remota en `C:\Users\alber\.pi\agent\web-search.json`
-  (`fetchRouting.allowRemoteHostedProviders`, o una instancia propia de Firecrawl/Crawl4AI), que es
-  un cambio de configuración del entorno y por tanto decisión suya.
+**Sobre las citas.** Se transcriben fragmentos cortos; para el resto se resume y se da la sección. Las
+páginas cambian: antes de firmar conviene comprobar que la fecha de "última revisión" sigue siendo la
+anotada.
 
 ## 3. Ficha por fuente
 
 ### 3.1 Datadis (Plataforma Datadis C.B.)
 
-**Qué es.** Plataforma creada por las distribuidoras para que el titular consulte sus datos y
-**autorice a terceros** a acceder a ellos. Es la fuente más favorable del trío: su razón de ser es
-exactamente "tu titular consulta y comparte sus propios datos".
+**Qué es.** Plataforma creada por las distribuidoras para que el titular consulte sus datos y autorice
+a terceros a acceder a ellos. Responsable de los datos de usuario: Plataforma Datadis C.B. (Madrid).
+Responsables de los datos de suministro: las propias distribuidoras. **[leído en origen]**
 
-Citas `[índice, sin verificar en origen]` (`https://datadis.es/legal-notice`, `terms-of-use`):
+**Qué dicen sus textos** (`https://datadis.es/terms-of-use` y `https://datadis.es/legal-notice`, en
+español; las dos páginas tienen el mismo contenido en el bloque de datos de suministro):
 
-> "The Datadis Platform has been created in order to provide its users with access to the
-> information contained in the databases of the different electricity distribution companies. In
-> this way, the Platform allows electricity consumers to: (i) consult, in an integrated manner and
-> through a single window, the disaggregated information, current and historical, of all the supply
-> contracts of which they are the holder and (ii) authorize third parties (eg marketers with whom the
-> supply has not been contracted) access to said information."
+- Propósito: la plataforma permite al consumidor consultar, en una sola ventana, la información
+  desagregada, actual e histórica, de todos sus contratos de los que es titular, y autorizar a
+  terceros el acceso a ella.
+- Quién accede: los datos serán "accesibles por Ud. o por las personas a las que expresamente
+  autorice", y cada acceso de un tercero autorizado se vuelve a pedir al titular.
+- Base jurídica declarada: la plataforma existe para facilitar que las distribuidoras cumplan su
+  **obligación legal** de dar al titular información completa y actualizada de su consumo.
+- Qué datos incluye: NIF, CUPS, tarifa de acceso, potencia contratada, máxima potencia demandada y
+  curvas de carga horaria, entre otros.
+- Conservación: la plataforma no almacena los datos de consumo salvo descargas de varios suministros
+  (cifrado, máximo 72 horas).
+- Derechos (acceso, portabilidad, etc.) sobre esos datos: se ejercen ante la distribuidora.
 
-> "The data will be provided directly by the distribution companies with the sole purpose that you,
-> or the people you authorize, can access the information."
+**Lo que no hay** en las tres páginas legales vigentes (términos, aviso legal, privacidad, en español e
+inglés), tras buscar "automatiz", "robot", "scrap", "límite" y "credencial": ninguna cláusula sobre
+medios automatizados, límite de peticiones ni compartición de credenciales. `datadis.es/robots.txt`
+devuelve 404 (no existe).
 
-> "The data will only be accessible by you or by the people you expressly authorize."
+**Dato nuevo respecto a la versión anterior.** La cita sobre "usar la información exclusivamente para
+los fines de la plataforma y no re-identificar" **no aparece** en ninguna página vigente. Venía de una
+copia indexada, probablemente de otra versión del texto. Lo único vigente parecido es una frase que
+dice que la información **agregada** pública no permite re-identificar a los titulares. Se descarta
+como obligación; el diseño la cumple igualmente (sección 4).
 
-> "The Platform has been established with the purpose of facilitating compliance by the distribution
-> companies with their legal obligation to provide you with complete and updated information on the
-> electricity consumption of the supply points of which you are the owner. The communication of the
-> data referring to your consumption to third parties will be carried out exclusively on the basis of
-> your consent."
+**Respuestas a las preguntas abiertas**
 
-> "The use of the information by the user must respect all current and applicable regulations, and in
-> particular, the regulations on the protection of personal data."
-
-> "As a user of the Datadis Platform, you expressly agree to use the information that you are going to
-> access exclusively for the purposes of the Platform and not to carry out any activity, process or
-> data processing that could allow you to re-identify the natural persons to whom that information
-> may refer."
-
-Y, dirigido al usuario en su propia web (`https://datadis.es/queries`):
-
-> "To consult broader ranges, we suggest you register with DATADIS and access the data through our
-> API."
-
-**Lo que no se observó:** ninguna cláusula sobre "medios automatizados", robots, scraping, límite de
-peticiones ni prohibición de compartir credenciales. Tampoco se recuperó el texto legal **en
-español**: lo citado es la versión indexada en inglés.
-
-**Preguntas abiertas para la firma:**
-- ¿El uso de la API con usuario y contraseña del titular desde un binario local encaja en "you, or
-  the people you authorize"? El texto lo sugiere; conviene leerlo en español y completo.
-- La cláusula de "exclusively for the purposes of the Platform" y la de no re-identificación: ¿cómo
-  se leen para un uso estrictamente personal, sin compartir datos?
-- ¿Existe límite de peticiones documentado o "API pública" que haya que marcar en la cuenta?
+1. *¿El uso de la API con usuario y contraseña del titular desde un binario local encaja en "usted o
+   las personas que autorice"?* **Sí en cuanto a quién accede**: el que accede es el propio titular,
+   con sus credenciales, desde su máquina; el binario es una herramienta suya, no un tercero. La
+   cuestión de si la API tiene condiciones propias **no se puede responder** desde fuera (está tras el
+   login). Se convierte en condición de la firma: el propietario lee las condiciones de la API en su
+   área privada antes de SPIKE-01 y deja anotada la fecha aquí.
+2. *¿Cómo se leen "exclusivamente para los fines de la plataforma" y la no re-identificación para un
+   uso estrictamente personal?* **No son texto vigente** (ver arriba). Aun así el proyecto respeta su
+   espíritu: cada instancia lee solo la cuenta de quien la ejecuta, no procesa datos de otras personas,
+   no agrega ni redistribuye. Si las condiciones de la API del área privada las incluyen, mandan ellas.
+3. *¿Existe límite de peticiones documentado o "API pública" que marcar en la cuenta?* **No hay límite
+   publicado en abierto.** La documentación de la API está tras el login. Se asume que existe y se
+   aplica cortesía por defecto (sección 4); el propietario anota aquí el límite real si lo ve.
+   Además, la propia página pública de consultas (`https://datadis.es/queries`) remite a la API
+   para rangos de fechas más amplios, lo que confirma que la API es el canal previsto para ese uso
+   **[leído en origen]**.
 
 ### 3.2 i-DE (distribuidora)
 
-**Qué es.** La distribuidora del grupo. Su área de clientes distingue **perfil Consulta** y **perfil
-Avanzado**; el Avanzado existe, literalmente, para descargar datos.
+**Qué es.** Distribuidora del grupo Iberdrola: actividad regulada por la Ley 24/2013 (lo dice su
+propio aviso legal). Su Área Clientes tiene **perfil Consulta** (ver consumo y potencia) y **perfil
+Avanzado** (descargar datos y resto de funciones). **[leído en origen]**
 
-Cita `[índice, sin verificar en origen]` (manual de alta de usuario cliente, `i-de.es`):
+**Aviso legal vigente** (`https://www.i-de.es/informacion-legal`, "Última revisión: 25 de noviembre de
+2025") **[leído en origen]**:
 
-> "Perfil Consulta: si sólo quieres visualizar tus datos de consumo y potencia. Perfil Avanzado: Si,
-> además, necesitas descargarte tus datos y tener acceso al resto de funcionalidades del Área
-> Clientes."
+- Credenciales: el usuario es "único y exclusivo responsable del uso de credenciales" y se compromete a
+  usarlas de forma diligente y confidencial.
+- Usos prohibidos (enumerados): actividades ilícitas, contenidos racistas o similares, dañar sistemas de
+  i-DE o de terceros, acceder a cuentas de otros usuarios, y usar el sitio o su información **con fines
+  comerciales, políticos o publicitarios**.
+- Propiedad intelectual: i-DE reserva los derechos sobre el diseño, textos, software, marcas y demás
+  contenidos del sitio y prohíbe reproducirlos o distribuirlos con fines comerciales sin autorización.
+- Derecho de exclusión (sección 8): puede denegar o retirar el acceso, con causa justificada, a quien
+  incumpla el aviso.
+- La sección 2 dice además que lo dispuesto se entiende "sin perjuicio de las condiciones especiales"
+  que apliquen a quien tenga una posición con condiciones particulares.
 
-También existe una función de **descarga masiva multicontrato** documentada por i-DE: la propia
-empresa ofrece descargar todos los datos de todos los contratos del titular. Es un indicio fuerte de
-que el titular puede extraer sus datos en bloque; no es una autorización de acceso automatizado.
+**Lo que no hay** en el aviso legal: ninguna cláusula sobre robots, scraping, medios automatizados ni
+límite de peticiones.
 
-Del aviso legal `[índice, sin verificar en origen]` (`https://www.i-de.es/.../avisoLegal`, última
-revisión 25-11-2025), dos cláusulas genéricas con lectura directa para este proyecto:
+**Dato nuevo respecto a la versión anterior.** La frase "hacer propia la información, servicios,
+programas o datos pertenecientes a i-DE" **no figura** en el aviso vigente (revisión de 25-11-2025).
+La cita anterior venía de una copia indexada de otra versión. Lo que sí hay es la prohibición de uso
+comercial descrita arriba.
 
-> "El USUARIO será el único y exclusivo responsable del uso de credenciales que afecten al acceso o
-> registro en el sitio comprometiéndose a hacer un uso diligente y confidencial de aquellas."
+**`robots.txt`** (`https://www.i-de.es/robots.txt`) **[leído en origen]**: `User-agent: *`, `Allow: /`,
+y solo excluye `/consumidores/inicio.html/`, una página de novedades y dos patrones de filtro por
+provincia y municipio. **No excluye** `/consumidores/rest/`, la ruta que usan python-oligo e ideenergy.
+Dato a respetar: no se toca `/consumidores/inicio.html/`.
 
-> "Hacer propia la información, servicios, programas o datos (en adelante, "los Contenidos")
-> pertenecientes a i-DE o a sus licenciantes." *(enumerado entre los usos prohibidos)*
+**Descarga de datos por el propio titular.** El manual oficial de alta
+(`https://www.i-de.es/documents/d/guest/manual_usuario_cliente`) dice que el perfil Avanzado es el que
+permite descargar los datos, y el manual de descarga multicontrato
+(`https://www.i-de.es/socdis/gc/prod/es_ES/contenidos/docs/Manual_Descargas_Multicontrato.pdf`) dice
+que se pueden bajar los datos de todos los contratos, incluidos los de terceros que el usuario
+gestiona. Es un indicio fuerte de que el titular puede extraer sus datos; **no es una autorización
+de acceso automatizado**. **[leído en origen]**
 
-**Lo que no se observó:** ninguna cláusula sobre medios automatizados, robots, scraping ni límites de
-peticiones en el aviso legal completo indexado. El aviso legal es el boilerplate habitual de un sitio
-corporativo: habla de "Contenidos" del sitio, no de las curvas de carga del titular.
+**Respuestas a las preguntas abiertas**
 
-**Preguntas abiertas para la firma:**
-- ¿"Los Contenidos pertenecientes a i-DE" cubre la curva de carga del titular, o solo el sitio?
-- ¿Hay condiciones específicas del Área Clientes o de la app (no solo el aviso legal) que prohíban la
-  automatización?
-- ¿El perfil Avanzado tiene condiciones de uso adicionales al activarlo?
+1. *¿"Los Contenidos pertenecientes a i-DE" cubre la curva de carga del titular, o solo el sitio?*
+   **Solo el sitio, y la frase ya no existe** en el aviso vigente. La reserva de propiedad
+   intelectual enumera diseño, imágenes, textos, software y marcas, y su prohibición se limita a
+   reproducciones **con fines comerciales**. La curva de carga es un dato del titular que la Ley
+   24/2013 reconoce como suyo (sección 3.4). El riesgo real que queda es el **uso comercial**, que sí
+   está prohibido: de ahí la condición de no comercialización.
+2. *¿Hay condiciones específicas del Área Clientes o de la app, además del aviso legal, que prohíban
+   la automatización?* **No se ha encontrado ninguna.** Al registrarse, el usuario marca que ha leído
+   las "condiciones de uso" (manual de alta, p. 7), y no hay otro documento de condiciones en los
+   manuales ni en las páginas legales. **No se puede probar la ausencia** de textos que solo se vean
+   dentro de la sesión: condición de la firma, el propietario revisa lo que aceptó al darse de alta.
+3. *¿El perfil Avanzado tiene condiciones de uso adicionales al activarlo?* **No según el manual
+   oficial** (pp. 11 a 13): cambiar de perfil consiste en subir una copia del documento de identidad
+   y continuar, y el motivo que da es la seguridad, porque el perfil da acceso a más datos. No se
+   menciona ninguna condición nueva que aceptar.
+   Consecuencia práctica: **el perfil Avanzado exige copia del DNI/NIE** (H-04).
 
 ### 3.3 Iberdrola Clientes (comercializadora)
 
-Citas `[índice, sin verificar en origen]` (`https://www.iberdrola.es/informacion/informacion-legal`):
+**Aviso legal** (`https://www.iberdrola.es/informacion/informacion-legal`, Iberdrola Clientes, S.A.U.)
+**[leído en origen]**:
 
-> "El USUARIO está expresamente autorizado para visualizar toda la información contenida en el sitio
-> web, así como para efectuar reproducciones privadas de la misma en sus sistemas informáticos,
-> siempre y cuando dichos contenidos sean para su uso exclusivo y no sean posteriormente cedidos a
-> terceros."
+- Permite al usuario ver toda la información del sitio web y hacer "reproducciones privadas de la
+  misma en sus sistemas informáticos" para uso exclusivo y sin cederla después a terceros.
+- Reserva los derechos de propiedad intelectual e industrial sobre contenidos, diseño y código, y
+  prohíbe la reproducción, distribución o transformación no autorizada.
+- Dice que se aplican, además, las condiciones particulares de los servicios que el usuario
+  contrate. No hay cláusula sobre robots ni medios automatizados.
 
-`robots.txt` observado: `User-agent: *` / `Allow: /`, con exclusiones de rutas técnicas
-(`*/c/portal/`, `/-/`, `*.pdf$`) y **sin** exclusión del área de datos de cliente.
+**`robots.txt`** (`https://www.iberdrola.es/robots.txt`) **[leído en origen]**: `Allow: /`, con
+exclusiones de rutas técnicas (`*/c/portal/`, `/-/`, `/webclipb/`, carrito de contratación) y de
+ficheros `*.pdf`, `*.doc`, `*.docx`. Permite expresamente `/wclifral/login`. **Ojo con los PDF:** el
+`robots.txt` excluye `*.pdf`, y las facturas son PDF.
 
-La única cláusula anti-scraping encontrada pertenece a otro producto, las **Condiciones de Uso
-Aceptable de la App de Movilidad Eléctrica**:
+**Condiciones de la App.** Un documento oficial del programa Mi Iberdrola
+(`https://www.iberdrola.es/documents/20122/19776235/cond_gen_miiberdrola_es.pdf`) confirma que **existen
+condiciones generales de uso de la App Iberdrola Clientes, que se aceptan al registrarse en ella**. No
+están publicadas en las páginas legales abiertas. La única cláusula anti-scraping hallada pertenece a
+otro producto (app de movilidad eléctrica) y no aplica al suministro.
 
-> "No crear ni acceder a cuentas para los servicios a través de medios no autorizados, como 'web
-> scraping' o la creación de cuentas múltiples."
+**Respuestas a las preguntas abiertas**
 
-**Lo que no se observó:** ni una cláusula equivalente para el Área Cliente de suministro, ni mención
-de RGPD/portabilidad en las páginas de información legal revisadas, ni un documento de condiciones de
-la app de clientes de electricidad.
+1. *¿Existen condiciones específicas del Área Cliente (electricidad) distintas del aviso legal
+   general?* **Sí existen para la App Iberdrola Clientes y no son públicas.** No se pueden leer
+   desde fuera. Mientras no se lean, no se puede afirmar que permitan o prohíban el acceso
+   automatizado.
+2. *¿Se permite el acceso por API no documentada de la app, o debe quedarse en la web?*
+   **Ningún documento lo autoriza.** La API de la app no está documentada y sus endpoints siguen sin
+   confirmar (spikes del arranque). No hay base documental, y de las tres fuentes es la de menos valor
+   propio: el consumo ya lo cubren Datadis e i-DE y solo aportaría facturas.
+3. *El aviso legal permite "reproducciones privadas para uso exclusivo": ¿cubre un cliente propio de
+   solo lectura?* **Cubre guardar para uso propio lo que el titular ve en el sitio, y exige no
+   cederlo a terceros.** No dice nada sobre el medio de acceso. El diseño ya respeta la parte que sí
+   dice (sin servidor, sin cesión, P-07), pero no basta para autorizar un acceso automatizado a un
+   área con condiciones no leídas.
 
-**Preguntas abiertas para la firma:**
-- ¿Existen condiciones específicas del Área Cliente (electricidad) distintas del aviso legal general?
-- ¿Se permite el acceso por API no documentada de la app, o el acceso debe quedarse en la web?
-- El aviso legal permite "reproducciones privadas para uso exclusivo": ¿cubre un cliente propio de
-  solo lectura?
+### 3.4 Marco legal (verificado en el BOE)
 
-### 3.4 Marco legal que hay que verificar (no verificado)
+**[leído en origen]** Ley 24/2013, de 26 de diciembre, del Sector Eléctrico, texto consolidado:
+`https://www.boe.es/buscar/act.php?id=BOE-A-2013-13645`.
 
-Un explorador apuntó a que la base legal del derecho del consumidor a obtener sus curvas de carga está
-en la Ley 24/2013 del Sector Eléctrico, pero **no se citó el artículo verbatim**: el consolidado del
-BOE se descargó y la búsqueda interna no localizó la expresión exacta. **No se afirma nada sobre su
-contenido en este documento.** Si la firma quiere apoyarse en él, el paso es leer el consolidado del
-BOE (`https://www.boe.es/eli/es/l/2013/12/26/24/con`) y citar el artículo con su texto.
+**Artículo 44.1.m).** Entre los derechos del consumidor en relación con el suministro figura "tener a
+su disposición sus datos de consumo", y poder, mediante **acuerdo explícito y gratuito**, dar acceso a
+los datos de medidas a los sujetos que corresponda, sin que se le puedan facturar costes por ello.
+
+**Artículo 44.1.n).** El consumidor tiene derecho a estar informado de su consumo real de electricidad
+y de los costes correspondientes, sin coste adicional.
+
+**Qué se deduce y qué no.**
+
+- Sí: el dato de consumo es **del titular**, y la ley le reconoce el derecho a disponer de él
+  gratuitamente. Eso apoya que acceder a sus propios datos no es un uso ilegítimo del dato.
+- No: la ley reconoce el derecho al **dato**, no a un canal técnico concreto. Qué canal se puede usar
+  (web, app, API, cliente automatizado) lo deciden las condiciones de cada plataforma. Por eso esta
+  puerta sigue siendo necesaria aunque la ley esté de nuestro lado.
+- La resolución de la AEPD que se revisó (`https://www.aepd.es/documento/ai-00058-2024.pdf`) trata un
+  caso de acceso a datos de consumo ante i-DE desde el derecho de acceso del RGPD (art. 15) y no cita
+  la Ley 24/2013. **No se usa como base** de nada en este documento.
 
 ## 4. Lo que el diseño ya hace para reducir el riesgo
 
@@ -191,28 +245,46 @@ No sustituye a la firma; explica por qué el riesgo se consideró acotado al pla
 
 ## 5. Decisión por fuente
 
-Rellenar, firmar y fechar. Sin esta tabla completa no hay código de acceso.
+Decisión propuesta el 2026-11-30 con la información de las secciones 2 y 3. **La columna Firma queda
+para el propietario**: sin su nombre y fecha en cada fila, esa fuente sigue cerrada.
 
 | Fuente | Decisión | Condiciones que impone la firma | Fecha | Firma |
 |---|---|---|---|---|
-| Datadis | ☐ go ☐ no-go | | | |
-| i-DE | ☐ go ☐ no-go | | | |
-| Iberdrola Clientes | ☐ go ☐ no-go | | | |
+| Datadis | ☒ go (condicionado) ☐ no-go | 1. Solo la cuenta del propio titular, solo lectura, sin gestionar autorizaciones de terceros. 2. **Antes de SPIKE-01**, el propietario lee las condiciones y límites de la API en su área privada (tras iniciar sesión) y anota aquí fecha y resultado; si prohíben el uso automatizado o fijan un límite, se respeta o la decisión pasa a no-go. 3. Cortesía por defecto: intervalo mínimo, caché, parada ante `429`/`403`/captcha. 4. Sin servidor, sin cesión ni agregación de datos. | 2026-11-30 | pendiente: Albert |
+| i-DE | ☒ go (condicionado) ☐ no-go | 1. Solo la cuenta del propio titular con perfil Avanzado, solo lectura. 2. **Sin ningún uso comercial** (el aviso legal lo prohíbe): proyecto abierto sin servicio alojado, sin venta ni suscripción. 3. Los endpoints no están documentados: pueden cambiar o cerrarse; la CLI degrada con un error honesto, nunca reintenta en bucle. 4. Parar ante `429`, `403`, captcha o segundo factor; no eludirlos nunca. 5. Respetar `robots.txt` (no tocar `/consumidores/inicio.html/`) y `User-Agent` honesto. 6. Datadis es la fuente preferente: i-DE solo para lo que Datadis no da (contador, ICP). 7. El propietario revisa lo que aceptó al registrarse en el Área Clientes y anota aquí fecha y resultado; si hay una prohibición expresa de automatización, pasa a no-go. 8. Se asume el riesgo de que i-DE ejerza su derecho de exclusión (suspender la cuenta del titular). | 2026-11-30 | pendiente: Albert |
+| Iberdrola Clientes | ☐ go ☒ no-go (por ahora) | Fuera de la v1. Motivos: condiciones de la App aceptadas al registrarse y no publicadas; sin documentación de la API; sin cláusula que autorice el acceso automatizado; valor propio bajo (solo facturas, y el `robots.txt` excluye los PDF). **Reapertura:** el propietario lee las condiciones de la App dentro de su cuenta, anota aquí fecha y resultado, y firma una fila nueva. | 2026-11-30 | pendiente: Albert |
 
 **Qué pasa si una fuente sale no-go:** esa fuente queda fuera del proyecto (`src/<fuente>` no se
 escribe, su cliente no se registra, el comando devuelve un error honesto de fuente no soportada). Si
 salen no-go las tres, el proyecto se detiene y este repositorio queda como documento de diseño. Si
 sale no-go una y go otra, el producto se limita a lo que quede autorizado y el README lo dice.
 
+**Efecto de la decisión propuesta en el diseño** (para aplicar cuando firmes):
+
+- Iberdrola Clientes no-go: no se escribe `src/iberdrola` (SRC de facturas). `iberdrola bill` devuelve
+  error de fuente no soportada y la herramienta MCP `facturas` no se registra. **Ya aplicado** en
+  `iberdrola-cli-arranque.md` y `AGENTS.md` (2026-11-30): la fuente y todo lo que la toca figuran como
+  reservados, y la decisión D-11 describe cómo reabrirla.
+- Datadis e i-DE: el producto de la v1 es consumo, potencia, contador y estado del ICP, que salen
+  de esas dos fuentes.
+
 ## 6. Cómo cerrar la puerta
 
-1. Abrir en un navegador, con sesión no iniciada, estas URL y guardar el texto:
-   - `https://datadis.es/aviso-legal` (y su versión en español de términos de uso)
-   - `https://www.i-de.es/` → aviso legal y condiciones del Área Clientes
-   - `https://www.iberdrola.es/informacion/informacion-legal` y las condiciones del Área Cliente
-2. Pegar aquí los fragmentos que hablen de acceso automatizado, credenciales, propiedad del dato y
-   límites, sustituyendo o confirmando las citas de la sección 3 (y quitando la marca "sin verificar
-   en origen" de lo que se confirme).
-3. Leer las preguntas abiertas de cada ficha y responderlas por escrito.
-4. Firmar la tabla de la sección 5.
-5. Solo entonces: H-04 (cuentas) y los spikes SPIKE-01 a SPIKE-04.
+1. Revisar la sección 3 y la tabla de la sección 5. Si discrepas de alguna decisión o condición,
+   cámbiala antes de firmar.
+2. **Datadis, condición 2:** iniciar sesión en tu área privada, leer las condiciones y los límites de
+   la API, y anotar aquí fecha y resultado.
+3. **i-DE, condición 7:** comprobar en tu cuenta qué condiciones aceptaste al registrarte y anotar
+   fecha y resultado.
+4. Firmar la tabla de la sección 5: tu nombre y la fecha en la columna Firma de cada fila que quieras
+   abrir.
+5. Solo entonces: H-04 (cuentas) y los spikes SPIKE-01 a SPIKE-04, y solo contra las fuentes con
+   firma.
+
+## 7. Registro de cambios de este documento
+
+- **2026-11-30.** Las citas de segunda mano se sustituyen por texto leído en origen. Dos citas del
+  borrador anterior **no existen en los textos vigentes** y se retiran: la de re-identificación de
+  Datadis y la de "hacer propia la información" de i-DE. Se verifica el artículo 44.1.m) de la Ley
+  24/2013 en el BOE. Se responden las nueve preguntas abiertas. Se rellena la tabla de la sección 5 con
+  una propuesta, pendiente de firma.

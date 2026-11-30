@@ -26,10 +26,12 @@ orden de los commits de la ola; el detalle técnico de cada decisión vive en `d
 |---|---|---|---|---|
 | H-01 | S4, S5 | inline | hecho | `de8bc5e` — `docs/adr/0001-workflow.md`, este documento |
 | H-02 | S1, S2, S3, S6 | inline | hecho | `fb8049b` — `docs/ARRANQUE.md`, `LICENSE`, `README.md`, `.gitattributes`; protección activa en `main` y `dev` |
-| H-03 | S4 | inline + explorador de solo lectura | **en `dev`, sin firmar; puerta abierta** | `docs/legal.md` |
-| H-04 | S4 | humano | bloqueado por H-03 | — |
-| H-05 | S4 | humano | bloqueado por H-03 | — |
-| SPIKE-01..04 | S4 | humano | bloqueado por H-03 y H-04 | — |
+| H-03 | S4 | inline + explorador de solo lectura | **decisión propuesta, falta la firma**: Datadis go condicionado, i-DE go condicionado, Iberdrola Clientes no-go | `docs/legal.md` |
+| H-04 | S4 | humano | bloqueado por la firma de H-03; solo Datadis e i-DE (Clientes fuera de la v1) | — |
+| H-05 | S4 | humano | sin bloqueo legal: el banner no depende de la puerta | — |
+| SPIKE-01, SPIKE-02 | S4 | humano | bloqueado por la firma y por H-04 | — |
+| SPIKE-03 | S4 | humano | **reservado**: no se ejecuta salvo que se reabra Iberdrola Clientes (D-11) | — |
+| SPIKE-04 | S4 | humano | sin bloqueo legal: periodos 2.0TD y festivos | — |
 
 ## Log
 
@@ -46,3 +48,10 @@ orden de los commits de la ola; el detalle técnico de cada decisión vive en `d
   sea de un navegador, así que un agente no puede cerrar la puerta legal por sí mismo. `docs/legal.md`
   entrega citas de segunda mano (marcadas), las preguntas abiertas por fuente y una tabla de decisión
   vacía para firmar. El PR de H-03 se deja abierto: la tarea no está cerrada.
+- **L5.** El propietario actualiza los tres documentos y los deja en el repo: `AGENTS.md`, el arranque
+  (en la raíz, para sustituir a `docs/ARRANQUE.md`) y `docs/legal.md`, que pasa de citas de segunda
+  mano a texto leído en origen y a una **decisión propuesta**: Datadis go condicionado, i-DE go
+  condicionado, Iberdrola Clientes no-go por ahora. La v1 queda en Datadis + i-DE (consumo, potencia,
+  contador, ICP) y las facturas hibernan. Sigue faltando la firma de cada fila y dos comprobaciones
+  dentro de las cuentas del propietario. Al consolidar el arranque se reaplican los seis puntos de
+  coherencia del ADR 0001 (`main` por defecto, sin `CLAUDE.md`), que su versión no traía.

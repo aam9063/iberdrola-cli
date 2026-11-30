@@ -8,7 +8,7 @@
 
 ## Qué es
 
-CLI en Go, un único binario, que lee los datos privados de un suministro eléctrico (consumo, potencia máxima, contador, ICP, facturas) desde **Datadis**, **i-DE** e **Iberdrola Clientes**, los normaliza a un contrato JSON y los sirve en cuatro presentaciones que leen todas por `internal/app`: texto legible en español (por defecto), `--json` para agentes, **MCP** (`iberdrola mcp`, stdio) y una **TUI** (`iberdrola` sin argumentos en una terminal), como trafico-cli. Solo lectura frente a las fuentes. Proyecto independiente, no afiliado a Iberdrola, i-DE ni Datadis.
+CLI en Go, un único binario, que lee los datos privados de un suministro eléctrico (consumo, potencia máxima, contador, ICP) desde **Datadis** e **i-DE**, los normaliza a un contrato JSON y los sirve en cuatro presentaciones que leen todas por `internal/app`: texto legible en español (por defecto), `--json` para agentes, **MCP** (`iberdrola mcp`, stdio) y una **TUI** (`iberdrola` sin argumentos en una terminal), como trafico-cli. Solo lectura frente a las fuentes. Proyecto independiente, no afiliado a Iberdrola, i-DE ni Datadis.
 
 ---
 
@@ -92,7 +92,7 @@ Vive en `docs/feature-map.md`. Te dice dónde está cada funcionalidad y cómo l
 - Herramienta MCP equivalente: <nombre>
 - Vista de la TUI y tecla: <`2` Consumo, `←`/`→`...>
 - Código: internal/app/<archivo>, internal/source/<fuente>/<archivo>, internal/cli/<archivo>
-- Fuente y endpoints: <Datadis/i-DE/Clientes y rutas, según docs/fuentes.md>
+- Fuente y endpoints: <Datadis o i-DE y rutas, según docs/fuentes.md>
 - Esquema: schemas/<nombre>.schema.json
 - Trampas conocidas: <retraso de Datadis, cambios de hora, perfil Avanzado...>
 ```
@@ -238,7 +238,9 @@ Evals en `evals/skills/`.
 
 ### Reglas duras
 
-- Solo lectura frente a Datadis, i-DE e Iberdrola Clientes. Ningún comando ni herramienta cambia nada en la cuenta.
+- Solo lectura frente a Datadis e i-DE. Ningún comando ni herramienta cambia nada en la cuenta.
+- **Iberdrola Clientes está fuera de la v1** (`docs/legal.md`: no-go por ahora). No crees `internal/source/clientes`, `testdata/clientes/`, comandos `bill`, herramientas MCP de facturas ni vista de facturas. Solo se reabre si el propietario firma una fila nueva y lo ordena (D-11).
+- Ninguna fuente se toca sin su fila firmada en `docs/legal.md`, y se cumplen las condiciones escritas en esa fila (solo la cuenta del titular, sin uso comercial, parar ante 403/429/captcha, no tocar `/consumidores/inicio.html/` de i-DE).
 - Credenciales solo en el llavero. Nunca en config, logs, errores, fixtures, informes ni MCP. El login solo existe en la CLI interactiva.
 - Los datos personales no salen de la máquina salvo hacia la propia fuente y los sinks del usuario. CUPS enmascarado por defecto. Los avisos no llevan CUPS, dirección ni titular.
 - Por defecto texto legible; con `--json`, un único valor JSON. Diagnóstico solo en stderr. Códigos de `docs/ARRANQUE.md` §6.3.
@@ -254,7 +256,7 @@ Evals en `evals/skills/`.
 
 ### Cuándo parar y preguntar
 
-- `docs/legal.md` no dice "go" para la fuente que vas a tocar.
+- `docs/legal.md` no tiene la fila de la fuente que vas a tocar con "go" **y la firma del propietario**, o una de sus condiciones (por ejemplo, anotar el resultado de leer las condiciones de la API de Datadis) sigue sin cumplirse.
 - La respuesta real de una fuente no coincide con `docs/fuentes.md`, o aparece captcha o doble factor.
 - Un caso de referencia de tarifas no coincide con el cálculo.
 - Necesitas cambiar el esquema, un código de salida o añadir una herramienta MCP que escribe.

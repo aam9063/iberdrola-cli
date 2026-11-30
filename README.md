@@ -5,8 +5,8 @@
 > (`AGENTS.md`). Nothing here is installable, and nothing here talks to a real account.
 
 A single Go binary that reads your own electricity supply data — hourly consumption, maximum
-demanded power, meter reading, ICP state and bills — and serves it in four ways that all read
-through the same `internal/app` layer:
+demanded power, meter reading and ICP state — and serves it in four ways that all read through the
+same `internal/app` layer:
 
 - **readable Spanish text** (the default),
 - **`--json`** with a stable contract for agents,
@@ -19,7 +19,11 @@ through the same `internal/app` layer:
 |---|---|---|
 | Datadis | Platform run by the Spanish distributors | Supplies, hourly consumption, max power |
 | i-DE | Iberdrola's distributor | Meter reading, ICP state, consumption, generation |
-| Iberdrola Clientes | Iberdrola's retailer | Bills and contract |
+| Iberdrola Clientes | Iberdrola's retailer | Bills and contract — **out of v1, the legal gate was not cleared** |
+
+Bills are therefore out of scope for v1: reading the retailer's client area would need an access
+path its terms do not cover. `docs/legal.md` records the decision per source, with the conditions
+attached to each one.
 
 Supplies are keyed by CUPS, shown masked by default (`ES0021…AB1F`) and addressable by a local
 alias you choose (`casa`).
@@ -44,8 +48,16 @@ alias you choose (`casa`).
 ## Legal gate
 
 Datadis, i-DE and Iberdrola Clientes do not publish a third-party API for this. Their terms of use
-are being read before any access code is written, and the decision is recorded per source in
-`docs/legal.md`. If a source is not cleared, that source stays out of the project.
+were read before any access code was written, and the decision lives, per source, in
+`docs/legal.md` — with the conditions each one imposes:
+
+| Source | Status |
+|---|---|
+| Datadis | Go, conditioned (own account only, read-only, courtesy limits, no data brokerage) |
+| i-DE | Go, conditioned (own account with the advanced profile, no commercial use, honest `User-Agent`, stop on `429`/`403`/captcha) |
+| Iberdrola Clientes | No-go for now; bills stay out until that row is reopened and signed |
+
+The workspace owner signs each row; until then that source stays closed.
 
 ## Not affiliated
 
