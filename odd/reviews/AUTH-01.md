@@ -125,3 +125,23 @@ del estado del terminal tras una interrupción. Ningún test puede sustituir a u
 
 **Aprobado con correcciones, aplicadas en el mismo PR.** Los dos bloqueantes eran reales y de cara al
 usuario: mojibake en una terminal no-UTF-8 y líneas que se salían del ancho en terminales estrechas.
+
+## Defecto que encontró el CI (tercera vez con la misma raíz)
+
+`govulncheck` falló en el job de Ubuntu con **GO-2026-4971** («panic in Dial and LookupPort when handling
+NUL byte on Windows in net»), alcanzable desde `internal/auth/keyring.go` → `keyring.Delete` → `net.Dial`.
+No lo vio ningún revisor ni mi propio `check.sh`, y la razón es la misma que en CORE-02: **el análisis
+depende del sistema objetivo, no del anfitrión**. En Windows el llavero usa Credential Manager y no hay
+`net.Dial`; en Linux el backend habla D-Bus y lo hay.
+
+Dos correcciones, y la segunda es la que importa:
+
+1. **`go 1.26.3` en `go.mod`** (antes `1.26.0`): la vulnerabilidad es de la biblioteca estándar y está
+   corregida en `net@go1.26.3`. Verificado con `GOOS=linux govulncheck ./...` → 0 vulnerabilidades
+   alcanzables.
+2. **`scripts/check.sh` analiza también para Linux**: un segundo `govulncheck` con `GOOS=linux`, para que
+   el bucle local vea lo que ve el job de Ubuntu. Sin esto, el mismo susto vuelve cada vez que una
+   dependencia alcance código de red solo en Linux.
+
+Tercera vez en el día que un verde local esconde un rojo de otro sistema. No es mala suerte: es que los
+chequeos se escriben desde el anfitrión, y el anfitrión no es el mundo.
