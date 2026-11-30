@@ -6,7 +6,7 @@ Versión 0.1 · 28 de noviembre de 2026 · Estado: diseño. Ningún código de e
 
 **Aviso de estado.** trafico-cli lee datos abiertos con licencia CC BY. Este proyecto no: lee **tus datos privados** de tu cuenta, a través de APIs que Iberdrola no documenta para terceros (salvo Datadis, que es la plataforma del sector). Es el mismo carril que vodafone-cli o renfe-cli. Por eso la Ola 0 tiene una **puerta legal con decisión go/no-go** (H-03) y spikes de reconocimiento antes de escribir código de acceso. La sección 2 separa lo confirmado de lo que no.
 
-**Estado de la puerta legal (2026-11-30).** `docs/legal.md` ya recoge el texto de las condiciones leído en origen y una decisión propuesta por fuente: **Datadis go condicionado, i-DE go condicionado, Iberdrola Clientes no-go por ahora**. Falta tu firma en cada fila y dos comprobaciones tuyas dentro de tus cuentas (condiciones de la API de Datadis y condiciones aceptadas al registrarte en i-DE). **La v1 es, por tanto, Datadis más i-DE: consumo, potencia, contador e ICP. Las facturas quedan fuera de la v1** y toda tarea que las toca está marcada como reservada.
+**Estado de la puerta legal (2026-11-30).** `docs/legal.md` recoge el texto de las condiciones leído en origen y la decisión **firmada** por el propietario: **Datadis go condicionado, i-DE go condicionado, Iberdrola Clientes no-go por ahora**. Quedan dos condiciones sin cumplir, ambas dentro de las cuentas del propietario: las condiciones de la API de Datadis (bloquea SPIKE-01) y lo aceptado al registrarse en i-DE (bloquea SPIKE-02). **La v1 es, por tanto, Datadis más i-DE: consumo, potencia, contador e ICP. Las facturas quedan fuera de la v1** y toda tarea que las toca está marcada como reservada.
 
 ---
 

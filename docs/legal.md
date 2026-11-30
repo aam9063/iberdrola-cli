@@ -1,11 +1,11 @@
 # Puerta legal (H-03)
 
-> **ESTADO: DECIDIDA, PENDIENTE DE TU FIRMA (2026-11-30).**
-> Las tres decisiones de la sección 5 están rellenas y razonadas con texto leído en origen. La única
-> casilla vacía es la columna "Firma": la firma el propietario del repositorio (sección 1) y un agente
-> no puede firmar por él. Hasta que figure su firma, **no se escribe código de acceso a ninguna fuente**
-> (`AGENTS.md`, "Cuándo parar y preguntar"; `ARRANQUE.md` §0).
-> Lo que sigue son hechos observados y una propuesta de decisión, no un dictamen jurídico.
+> **ESTADO: FIRMADA POR EL PROPIETARIO EL 2026-11-30.**
+> Datadis: go condicionado · i-DE: go condicionado · Iberdrola Clientes: no-go por ahora.
+> Las condiciones de cada fila son vinculantes y sobreviven a la firma: dos de ellas siguen sin
+> cumplirse porque exigen entrar en las cuentas del titular (sección 6, pasos 2 y 3), y mientras no
+> se cumplan esa fuente no se toca. La v1 es Datadis + i-DE: consumo, potencia, contador e ICP.
+> Lo que sigue son hechos observados y una decisión del propietario, no un dictamen jurídico.
 
 ## 1. Qué decide esta puerta
 
@@ -245,14 +245,14 @@ No sustituye a la firma; explica por qué el riesgo se consideró acotado al pla
 
 ## 5. Decisión por fuente
 
-Decisión propuesta el 2026-11-30 con la información de las secciones 2 y 3. **La columna Firma queda
-para el propietario**: sin su nombre y fecha en cada fila, esa fuente sigue cerrada.
+Decisión tomada el 2026-11-30 y firmada por el propietario el mismo día. Las condiciones de la
+columna central son vinculantes: no son recomendaciones.
 
 | Fuente | Decisión | Condiciones que impone la firma | Fecha | Firma |
 |---|---|---|---|---|
-| Datadis | ☒ go (condicionado) ☐ no-go | 1. Solo la cuenta del propio titular, solo lectura, sin gestionar autorizaciones de terceros. 2. **Antes de SPIKE-01**, el propietario lee las condiciones y límites de la API en su área privada (tras iniciar sesión) y anota aquí fecha y resultado; si prohíben el uso automatizado o fijan un límite, se respeta o la decisión pasa a no-go. 3. Cortesía por defecto: intervalo mínimo, caché, parada ante `429`/`403`/captcha. 4. Sin servidor, sin cesión ni agregación de datos. | 2026-11-30 | pendiente: Albert |
-| i-DE | ☒ go (condicionado) ☐ no-go | 1. Solo la cuenta del propio titular con perfil Avanzado, solo lectura. 2. **Sin ningún uso comercial** (el aviso legal lo prohíbe): proyecto abierto sin servicio alojado, sin venta ni suscripción. 3. Los endpoints no están documentados: pueden cambiar o cerrarse; la CLI degrada con un error honesto, nunca reintenta en bucle. 4. Parar ante `429`, `403`, captcha o segundo factor; no eludirlos nunca. 5. Respetar `robots.txt` (no tocar `/consumidores/inicio.html/`) y `User-Agent` honesto. 6. Datadis es la fuente preferente: i-DE solo para lo que Datadis no da (contador, ICP). 7. El propietario revisa lo que aceptó al registrarse en el Área Clientes y anota aquí fecha y resultado; si hay una prohibición expresa de automatización, pasa a no-go. 8. Se asume el riesgo de que i-DE ejerza su derecho de exclusión (suspender la cuenta del titular). | 2026-11-30 | pendiente: Albert |
-| Iberdrola Clientes | ☐ go ☒ no-go (por ahora) | Fuera de la v1. Motivos: condiciones de la App aceptadas al registrarse y no publicadas; sin documentación de la API; sin cláusula que autorice el acceso automatizado; valor propio bajo (solo facturas, y el `robots.txt` excluye los PDF). **Reapertura:** el propietario lee las condiciones de la App dentro de su cuenta, anota aquí fecha y resultado, y firma una fila nueva. | 2026-11-30 | pendiente: Albert |
+| Datadis | ☒ go (condicionado) ☐ no-go | 1. Solo la cuenta del propio titular, solo lectura, sin gestionar autorizaciones de terceros. 2. **Antes de SPIKE-01**, el propietario lee las condiciones y límites de la API en su área privada (tras iniciar sesión) y anota aquí fecha y resultado; si prohíben el uso automatizado o fijan un límite, se respeta o la decisión pasa a no-go. 3. Cortesía por defecto: intervalo mínimo, caché, parada ante `429`/`403`/captcha. 4. Sin servidor, sin cesión ni agregación de datos. | 2026-11-30 | **firmado: Albert · 2026-11-30** (condiciones pendientes: nº 2) |
+| i-DE | ☒ go (condicionado) ☐ no-go | 1. Solo la cuenta del propio titular con perfil Avanzado, solo lectura. 2. **Sin ningún uso comercial** (el aviso legal lo prohíbe): proyecto abierto sin servicio alojado, sin venta ni suscripción. 3. Los endpoints no están documentados: pueden cambiar o cerrarse; la CLI degrada con un error honesto, nunca reintenta en bucle. 4. Parar ante `429`, `403`, captcha o segundo factor; no eludirlos nunca. 5. Respetar `robots.txt` (no tocar `/consumidores/inicio.html/`) y `User-Agent` honesto. 6. Datadis es la fuente preferente: i-DE solo para lo que Datadis no da (contador, ICP). 7. El propietario revisa lo que aceptó al registrarse en el Área Clientes y anota aquí fecha y resultado; si hay una prohibición expresa de automatización, pasa a no-go. 8. Se asume el riesgo de que i-DE ejerza su derecho de exclusión (suspender la cuenta del titular). | 2026-11-30 | **firmado: Albert · 2026-11-30** (condiciones pendientes: nº 7) |
+| Iberdrola Clientes | ☐ go ☒ no-go (por ahora) | Fuera de la v1. Motivos: condiciones de la App aceptadas al registrarse y no publicadas; sin documentación de la API; sin cláusula que autorice el acceso automatizado; valor propio bajo (solo facturas, y el `robots.txt` excluye los PDF). **Reapertura:** el propietario lee las condiciones de la App dentro de su cuenta, anota aquí fecha y resultado, y firma una fila nueva. | 2026-11-30 | **firmado: Albert · 2026-11-30** (no-go; cerrada hasta reapertura) |
 
 **Qué pasa si una fuente sale no-go:** esa fuente queda fuera del proyecto (`src/<fuente>` no se
 escribe, su cliente no se registra, el comando devuelve un error honesto de fuente no soportada). Si
@@ -268,18 +268,18 @@ sale no-go una y go otra, el producto se limita a lo que quede autorizado y el R
 - Datadis e i-DE: el producto de la v1 es consumo, potencia, contador y estado del ICP, que salen
   de esas dos fuentes.
 
-## 6. Cómo cerrar la puerta
+## 6. Estado de los pasos para cerrar la puerta
 
-1. Revisar la sección 3 y la tabla de la sección 5. Si discrepas de alguna decisión o condición,
-   cámbiala antes de firmar.
-2. **Datadis, condición 2:** iniciar sesión en tu área privada, leer las condiciones y los límites de
-   la API, y anotar aquí fecha y resultado.
-3. **i-DE, condición 7:** comprobar en tu cuenta qué condiciones aceptaste al registrarte y anotar
-   fecha y resultado.
-4. Firmar la tabla de la sección 5: tu nombre y la fecha en la columna Firma de cada fila que quieras
-   abrir.
-5. Solo entonces: H-04 (cuentas) y los spikes SPIKE-01 a SPIKE-04, y solo contra las fuentes con
-   firma.
+| # | Paso | Estado |
+|---|---|---|
+| 1 | Revisar la sección 3 y la tabla de la sección 5 | Hecho el 2026-11-30 |
+| 2 | **Datadis, condición 2:** iniciar sesión en el área privada, leer las condiciones y los límites de la API y anotar aquí fecha y resultado | **PENDIENTE** — bloquea SPIKE-01 |
+| 3 | **i-DE, condición 7:** comprobar en la cuenta qué condiciones se aceptaron al registrarse y anotar fecha y resultado | **PENDIENTE** — bloquea SPIKE-02 |
+| 4 | Firmar la tabla de la sección 5 | Firmada el 2026-11-30 por el propietario |
+
+Con la firma hecha se puede avanzar en H-04 (cuentas) y en los spikes, **solo contra fuentes firmadas**:
+SPIKE-01 espera al paso 2, SPIKE-02 al paso 3, SPIKE-03 está reservado y SPIKE-04 (periodos 2.0TD) no
+depende de esta puerta.
 
 ## 7. Registro de cambios de este documento
 
@@ -287,4 +287,7 @@ sale no-go una y go otra, el producto se limita a lo que quede autorizado y el R
   borrador anterior **no existen en los textos vigentes** y se retiran: la de re-identificación de
   Datadis y la de "hacer propia la información" de i-DE. Se verifica el artículo 44.1.m) de la Ley
   24/2013 en el BOE. Se responden las nueve preguntas abiertas. Se rellena la tabla de la sección 5 con
-  una propuesta, pendiente de firma.
+  una propuesta.
+- **2026-11-30.** **Firma del propietario:** Datadis go condicionado, i-DE go condicionado, Iberdrola
+  Clientes no-go por ahora. Las condiciones 2 de Datadis y 7 de i-DE quedan pendientes y bloquean su
+  spike respectivo.
