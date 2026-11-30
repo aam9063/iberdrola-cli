@@ -1,0 +1,65 @@
+name: ci
+
+# Adapted from trafico-cli (github.com/aam9063/trafico-cli, commit 4e5d19d).
+# Unlike the source, there is NO scheduled live job (docs/ARRANQUE.md section 12,
+# D-05): live source access is human-only and no nightly job holds personal
+# credentials.
+
+on:
+  push:
+  pull_request:
+
+# Minimal token: the workflow only reads the repository.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Install linters
+        run: |
+          go install honnef.co/go/tools/cmd/staticcheck@latest
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          # Without this the linters are installed outside the runner's PATH,
+          # check.sh prints SKIP and the job goes green without having run them.
+      - name: Check (make)
+        if: runner.os != 'Windows'
+        run: make check STRICT=--strict
+        # --strict turns a missing linter into a failure instead of a SKIP:
+        # the CI must not be greener than the promise in docs/ARRANQUE.md §12.
+        # ADR 0001 AO-2: `make` is not installed on the owner's Windows machine,
+        # so the local loop on Windows runs bash scripts/check.sh directly. The
+        # runner below calls `make check`, and the script is written to work
+        # without make, which keeps both invocations equivalent.
+      - name: Check (bash, no make on Windows runners)
+        if: runner.os == 'Windows'
+        run: bash scripts/check.sh --strict
+
+  # Review gate (docs/ARRANQUE.md section 12): a PR that names a task ID must
+  # carry its review report at odd/reviews/<ID>.md. Blocking for the PR; the
+  # build jobs deliberately do not depend on it.
+  review-report:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Review report gate
+        # The PR title is attacker-controlled text. Interpolating it directly
+        # into `run:` would let a title like $(curl ...|sh) execute in the
+        # runner before the script ever sees it, so it travels via env and is
+        # referenced as a quoted shell variable instead (as in trafico-cli).
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: bash scripts/require_review.sh "$PR_TITLE"

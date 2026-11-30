@@ -1,0 +1,59 @@
+# GoReleaser configuration for iberdrola-cli, adapted from trafico-cli
+# (github.com/aam9063/trafico-cli, commit 4e5d19d).
+#
+# The binary is pure Go and must stay CGO-free: every target builds with
+# CGO_ENABLED=0, which is the same constraint the CI check enforces.
+version: 2
+
+project_name: iberdrola
+
+builds:
+  - id: iberdrola
+    main: ./cmd/iberdrola
+    binary: iberdrola
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    # -s -w strips the symbol and debug tables. No version variables are
+    # injected yet: the CLI has no version command before CORE-01; when it
+    # lands, add the -X ldflags here (as trafico-cli does for internal/cli).
+    ldflags:
+      - -s -w
+
+archives:
+  - id: iberdrola
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    # The binary, the licence and the not-affiliation note travel together:
+    # the README carries the legal notice that has to follow the binary.
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+
+snapshot:
+  version_template: '{{ incpatch .Version }}-next'
+
+changelog:
+  sort: asc
+  use: git
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^chore:'
+      - '^style:'
+      - Merge pull request
+      - Merge branch
