@@ -31,7 +31,7 @@ orden de los commits de la ola; el detalle técnico de cada decisión vive en `d
 | H-05 | S4 | humano | sin bloqueo legal: el banner no depende de la puerta | — |
 | SPIKE-01, SPIKE-02 | S4 | humano | bloqueado por las condiciones 2 de Datadis y 7 de i-DE, que exigen entrar en las cuentas | — |
 | SPIKE-03 | S4 | humano | **reservado**: no se ejecuta salvo que se reabra Iberdrola Clientes (D-11) | — |
-| SPIKE-04 | S4 | humano | sin bloqueo legal: periodos 2.0TD y festivos | — |
+| SPIKE-04 | S4 | inline | **borrador entregado, pendiente de tu revisión**; dos decisiones abiertas (D-12, D-13) | `docs/tarifas.md`, `testdata/tariff/` |
 
 ## Log
 
@@ -58,3 +58,9 @@ orden de los commits de la ola; el detalle técnico de cada decisión vive en `d
 - **L6.** El propietario firma las tres filas el 2026-11-30: Datadis go condicionado, i-DE go
   condicionado, Iberdrola Clientes no-go. H-03 queda cerrada. Quedan pendientes las condiciones 2
   (Datadis) y 7 (i-DE), que solo se cumplen dentro de sus cuentas y bloquean sus spikes.
+- **L7.** SPIKE-04 ejecutado: `docs/tarifas.md` con la regla del art. 7.3 de la Circular 3/2020 citada
+  verbatim y sus fuentes, y diez casos de referencia calculados a mano en `testdata/tariff/`. Dos
+  hallazgos: (a) el cambio de hora cae siempre en domingo, así que los días de 23 y 25 horas son valle
+  entero y solo hay que acertar el recuento, no el reparto; (b) el art. 7.3 excluye los festivos "que
+  no tienen fecha fija", lo que deja el Viernes Santo en ambigüedad (D-12) y no se implementa hasta
+  que se decida. También queda abierto dónde vive Ceuta y Melilla (D-13).

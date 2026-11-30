@@ -1,0 +1,14 @@
+{
+  "id": "TAR-09",
+  "description": "Día de 25 horas (último domingo de octubre): las 25 horas son valle, incluida la hora repetida.",
+  "date": "2026-10-25",
+  "weekday": "sunday",
+  "territory": "peninsula",
+  "timezone": "Europe/Madrid",
+  "hours_in_day": 25,
+  "expected": {
+    "hours": {"punta": 0, "llano": 0, "valle": 25},
+    "kwh": {"punta": "0.000", "llano": "0.000", "valle": "25.000", "total": "25.000"}
+  },
+  "note": "Mismo criterio que TAR-08: fija recuento y periodo, no los instantes."
+}

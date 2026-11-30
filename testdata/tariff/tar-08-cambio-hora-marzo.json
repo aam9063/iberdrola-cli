@@ -1,0 +1,14 @@
+{
+  "id": "TAR-08",
+  "description": "Día de 23 horas (último domingo de marzo). El cambio de hora cae siempre en domingo, así que las 23 horas son valle; lo que cuenta es el recuento, no el reparto.",
+  "date": "2026-03-29",
+  "weekday": "sunday",
+  "territory": "peninsula",
+  "timezone": "Europe/Madrid",
+  "hours_in_day": 23,
+  "expected": {
+    "hours": {"punta": 0, "llano": 0, "valle": 23},
+    "kwh": {"punta": "0.000", "llano": "0.000", "valle": "23.000", "total": "23.000"}
+  },
+  "note": "El caso fija el recuento (23 horas) y el periodo (valle). Los instantes exactos los aporta el parser en MODEL-01 y se añadirán aquí en TAR-01; este fichero no enumera horas para no inventar offsets."
+}

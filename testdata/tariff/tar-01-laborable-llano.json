@@ -1,0 +1,14 @@
+{
+  "id": "TAR-01",
+  "description": "Miércoles laborable, consumo plano de 1 kWh en cada una de las 24 horas. Reparto 8/8/8.",
+  "date": "2026-11-18",
+  "weekday": "wednesday",
+  "territory": "peninsula",
+  "timezone": "Europe/Madrid",
+  "hours_in_day": 24,
+  "kwh_every_hour": "1.000",
+  "expected": {
+    "hours": {"punta": 8, "llano": 8, "valle": 8},
+    "kwh": {"punta": "8.000", "llano": "8.000", "valle": "8.000", "total": "24.000"}
+  }
+}
