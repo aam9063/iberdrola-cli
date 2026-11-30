@@ -145,3 +145,50 @@ func TestEnsureDirsPermissions(t *testing.T) {
 		}
 	}
 }
+
+// TestJoinForFollowsTheTargetSystem pins the separator rule without depending
+// on the host: the CI caught this class of bug (resolving the Windows layout on
+// macOS produced "C:\Users\u\AppData\Roaming/iberdrola-cli/config.toml"), and
+// this test fails on any machine, including the Windows one where the other
+// tests agreed by accident.
+func TestJoinForFollowsTheTargetSystem(t *testing.T) {
+	cases := []struct {
+		goos string
+		elem []string
+		want string
+	}{
+		{"windows", []string{`C:\Users\u\AppData\Roaming`, "iberdrola-cli", "config.toml"}, `C:\Users\u\AppData\Roaming\iberdrola-cli\config.toml`},
+		{"linux", []string{"/home/u/.config", "iberdrola-cli", "config.toml"}, "/home/u/.config/iberdrola-cli/config.toml"},
+		{"darwin", []string{"/Users/u/.config", "iberdrola-cli"}, "/Users/u/.config/iberdrola-cli"},
+	}
+	for _, tc := range cases {
+		if got := joinFor(tc.goos, tc.elem...); got != tc.want {
+			t.Errorf("joinFor(%s, %v) = %q, want %q", tc.goos, tc.elem, got, tc.want)
+		}
+	}
+}
+
+// TestIsWindowsAbsoluteNeverAsksTheHost pins the other half: an injected goos
+// must be judged by that system's rules, not the running machine's.
+func TestIsWindowsAbsoluteNeverAsksTheHost(t *testing.T) {
+	cases := map[string]bool{
+		`C:\Users\u`:          true,
+		`c:/Users/u`:          true,
+		`\\server\share`:      true,
+		`C:`:                  false,
+		`Users\u`:             false,
+		`/home/u`:             false,
+		`C:\Users\u\relative`: true,
+	}
+	for dir, want := range cases {
+		if got := isWindowsAbsolute(dir); got != want {
+			t.Errorf("isWindowsAbsolute(%q) = %v, want %v", dir, got, want)
+		}
+	}
+	if isBaseDir("windows", `Users\u`) {
+		t.Error("a relative Windows base must be rejected for goos=windows")
+	}
+	if !isBaseDir("windows", `C:\Users\u`) {
+		t.Error("an absolute Windows base must be accepted for goos=windows")
+	}
+}
