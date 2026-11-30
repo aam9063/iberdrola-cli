@@ -30,7 +30,7 @@ cumplir dentro de sus cuentas; ninguna tarea de esta ola toca las fuentes, así 
 | CORE-02 | S1, S2 | worker + coordinador | hecho | `internal/config`, `docs/adr/0003-config-xdg.md` (rama `ib/core-02-config`) |
 | ARCH-01 | S1, S3 | worker + coordinador | hecho | `internal/arch`, `testdata/arch/` (rama `ib/arch-01-restrictions`) |
 | OPS-02 | S1, S8 | worker + coordinador | hecho | `docs/feature-map.md`, job `security` semanal (rama `ib/ops-02-map`) |
-| AUTH-01 | S1, S2 | — | pendiente (riesgo alto: verificador independiente) | — |
+| AUTH-01 | S1, S2 | worker + review + verificador | parte 1 hecha; parte 2 pendiente | `internal/auth`, `docs/adr/0004-llavero.md` |
 
 ## Detalle de OPS-01
 
@@ -153,3 +153,19 @@ CI habría quedado verde en `push` sin compilar nada y la regla dura de §5.1 se
 dientes. Corregido y verificado contando jobs, no listándolos. También se cerraron: el escaneo de
 licencias en fail-open, `doctor`/`version` mal asignados en el mapa, WATCH-02 ausente y el comentario
 del cron confundiendo UTC con hora local.
+
+### Resultado de AUTH-01 parte 1 (2026-11-30)
+
+`internal/auth` con el llavero detrás de una interfaz (backend falso en tests, adapter `zalando/go-keyring`
+elegido y justificado: el de `99designs` exige cgo en macOS y rompe `CGO_ENABLED=0`), sesión por fuente,
+`Status` que nunca devuelve el valor ni un prefijo, y redacción de secretos. Compila cruzado con
+`CGO_ENABLED=0` en linux/darwin/windows.
+
+**Doble circuito por ser riesgo alto:** review gate de contexto limpio (aprobado con correcciones:
+registro al leer, redacción no determinista con secretos solapados, camino de blob corrupto sin test) y
+**verificación independiente** (verificado con reservas), que encontró cuatro huecos más: credenciales de
+1 a 7 caracteres se guardaban sin poder enmascararse, `json.Marshal(Credential)` llevaba el secreto, un
+blob de otra fuente se servía como válido, y el titular vacío se aceptaba. Los cuatro cerrados.
+
+**Parte 2 pendiente:** el árbol de comandos `auth login/status/logout` con cobra, que es lo que consume
+esta API.
