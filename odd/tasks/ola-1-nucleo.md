@@ -25,7 +25,7 @@ cumplir dentro de sus cuentas; ninguna tarea de esta ola toca las fuentes, así 
 
 | ID | Specs | Ruta | Estado | Commit |
 |---|---|---|---|---|
-| OPS-01 | S1, S3, S7, S8, S9 | inline + worker | en curso | — |
+| OPS-01 | S1, S3, S7, S8, S9 | inline + worker | hecho | `b485565` (rama `ib/ops-01-skeleton`) |
 | CORE-01 | S1, S2 | — | pendiente tras OPS-01 | — |
 | CORE-02 | S1, S2 | — | pendiente tras OPS-01 | — |
 | ARCH-01 | S1, S3 | — | pendiente tras OPS-01 | — |
@@ -51,6 +51,26 @@ Copiar y adaptar de trafico-cli (commit `4e5d19d`) lo que ya funciona, sin reinv
 - `.gitignore` ampliado (`bin/`, `dist/`, cobertura de tests) sin tocar `.atl/`.
 
 Fuera de OPS-01: cualquier comando real, cualquier render, cualquier acceso a fuentes.
+
+### Resultado de OPS-01 (2026-11-30)
+
+Andamiaje completo en 13 ficheros, portado de trafico-cli y adaptado. Review gate en
+`odd/reviews/OPS-01.md`: **aprobado con correcciones, aplicadas en el mismo PR**. Tres hallazgos
+importantes corregidos: el scrub devolvía tokens que volvían a fallar el escaneo de fixtures (bucle sin
+salida), el scrub dependía de `\b` de GNU sed y podía no anonimizar nada en macOS en silencio, y el CI
+podía quedar verde sin linters por no usar `--strict` ni añadir `$(go env GOPATH)/bin` al `PATH`.
+Un cuarto defecto lo encontró el coordinador al verificar, no el revisor: `.gitignore` ignoraba
+`iberdrola` sin anclar y **`cmd/iberdrola/main.go` no entró en el commit**; habría roto el CI al
+mergear.
+
+**Deuda declarada, con dueño:**
+
+- `cmd/iberdrola/main.go` escribe stdout con `fmt.Print*`, que §5.1 prohíbe fuera de `internal/output`.
+  Es el stub previo a CORE-01 y lo cierra ARCH-01; no se crea `internal/output` a medias ahora.
+- `.github/workflows/release.yml` se dispara con cualquier etiqueta `v*`; la comprobación de que la
+  etiqueta cuelga de `main` es de REL-01.
+- El «security semanal» de §12 (govulncheck + licencias, nada AGPL) es de OPS-02.
+- Patrones de `.gitignore` sin anclar (`*.db`, `coverage/`) revisar cuando lleguen fixtures de fuente.
 
 ## Log
 

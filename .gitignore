@@ -1,2 +1,21 @@
 # Local agent tooling state (skill registry cache), machine-specific
 .atl/
+
+# Binaries (root-anchored: `iberdrola` must not shadow cmd/iberdrola/)
+/bin/
+/iberdrola
+/iberdrola.exe
+
+# GoReleaser output
+/dist/
+
+# Test artifacts
+*.test
+*.out
+coverage.*
+coverage/
+
+# Local runtime data (never committed)
+*.db
+*.db-shm
+*.db-wal
